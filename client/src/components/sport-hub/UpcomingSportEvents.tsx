@@ -1,7 +1,3 @@
-import EventDateScroller, {
-  useEventDay,
-} from "@/components/events/EventDateScroller";
-import { dayWindow } from "@/lib/eventDay";
 import { isTeamSport } from "@/lib/sportRegistration";
 import TeamGameDirectory from "@/components/team-sports/TeamGameDirectory";
 import LoadingCards from "@/components/ui/LoadingCards";
@@ -35,26 +31,25 @@ function EventPhoto({ event, sport }: { event: HubEvent; sport: string }) {
 }
 export default function UpcomingSportEvents({ sport }: { sport: string }) {
   return isTeamSport(sport) ? (
-    <TeamGameDirectory key={sport} sport={sport} dateBrowsing />
+    <TeamGameDirectory key={sport} sport={sport} />
   ) : (
     <UpcomingRaceEvents key={sport} sport={sport} />
   );
 }
 function UpcomingRaceEvents({ sport }: { sport: string }) {
   const [page, setPage] = useState(1);
-  const [day, setDay] = useEventDay();
-  const range = dayWindow(day);
+  const [status, setStatus] = useState("upcoming");
   const query = useQuery({
-    queryKey: ["sport-hub-events", sport, range.from, range.to, page],
+    queryKey: ["sport-hub-events", sport, status, page],
     queryFn: async ({ signal }) => {
       const response = await apiFetch(
-        `/sport-event?sportKey=${encodeURIComponent(sport)}&page=${page}&limit=12&order=ASC&sortBy=startDate&from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}`,
+        `/sport-event?sportKey=${encodeURIComponent(sport)}&page=${page}&limit=12&order=${status === "past" ? "DESC" : "ASC"}&sortBy=startDate&status=${status}`,
         { skipAuth: true, noRefresh: true, signal },
       );
       if (!response.ok) throw new Error("Unable to load upcoming events.");
       const body = await response.json();
       return {
-        items: upcomingHubEvents(body, sport, 0),
+        items: status === "past" ? upcomingHubEvents(body, sport, 0).reverse() : upcomingHubEvents(body, sport, 0),
         hasNextPage: !!(body.data ?? body).meta?.hasNextPage,
       };
     },
@@ -74,13 +69,21 @@ function UpcomingRaceEvents({ sport }: { sport: string }) {
           {events.length > 0 ? "Published event dates" : "Around your sport"}
         </span>
       </div>
-      <EventDateScroller
-        value={day}
-        onChange={(value) => {
-          setDay(value);
-          setPage(1);
-        }}
-      />
+      <div className="editorial-schedule-filters" role="group" aria-label="Event status">
+        <div className="editorial-schedule-buttons">
+          {[["upcoming","Upcoming"],["live","Live"],["past","Past events"],["all","All events"]].map(([value,label]) => (
+          <button key={value} type="button" aria-pressed={status === value}
+            onClick={() => { setStatus(value); setPage(1); }}>{label}</button>
+        ))}
+        </div>
+        <label className="editorial-schedule-select">
+          <span>Status</span>
+          <select aria-label="Event status" value={status} onChange={e => { setStatus(e.target.value); setPage(1); }}>
+            {[["upcoming","Upcoming"],["live","Live"],["past","Past events"],["all","All events"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <Link className="editorial-schedule-count" href={`/sports/${sport}/events`}>View all events →</Link>
+      </div>
       {query.isPending ? (
         <LoadingCards label="Loading events…" />
       ) : query.isError ? (
@@ -95,8 +98,7 @@ function UpcomingRaceEvents({ sport }: { sport: string }) {
         </div>
       ) : !events.length ? (
         <p className="sport-hub-empty">
-          No published events for this date. Choose another day to explore the
-          schedule.
+          No published events match this status. Choose another filter to explore the schedule.
         </p>
       ) : (
         <>
@@ -134,7 +136,7 @@ function UpcomingRaceEvents({ sport }: { sport: string }) {
       {(page > 1 || query.data?.hasNextPage) && (
         <nav
           className="cl-sport-pagination"
-          aria-label="Selected date event pages"
+          aria-label="Event pages"
         >
           <button
             disabled={page === 1 || query.isFetching}

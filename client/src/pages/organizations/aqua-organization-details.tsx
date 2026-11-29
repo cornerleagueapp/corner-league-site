@@ -1,9 +1,6 @@
+import EditorialOrganizationOverview from "@/components/organization-community/EditorialOrganizationOverview";
 import { ConcessionsLink } from "@/features/concessions/ConcessionsPage";
 import { seasonHref } from "@/lib/seasonNavigation";
-import EventDateScroller, {
-  useEventDay,
-} from "@/components/events/EventDateScroller";
-import { dayWindow } from "@/lib/eventDay";
 import TeamGameDirectory from "@/components/team-sports/TeamGameDirectory";
 // Future: OrganizationFacilities and OrganizationShop remain available in their feature modules.
 import TeamSeasons from "@/components/team-sports/TeamSeasons";
@@ -106,12 +103,7 @@ function OrganizationCommunityPage(props: Props) {
   const section = organizationSection(search, sections);
   const sportLabel =
     org?.sportProfile?.label ?? sportVisual(primarySportKey).label;
-  const [eventDay, setEventDay] = useEventDay();
-  const eventRange = dayWindow(eventDay);
-  const changeEventDay = (value: string) => {
-    setEventDay(value);
-    setEventPage(1);
-  };
+  const [eventStatus, setEventStatus] = useState("upcoming");
   const eventsQuery = useQuery({
     queryKey: [
       "organization-community-events",
@@ -119,8 +111,7 @@ function OrganizationCommunityPage(props: Props) {
       orgId,
       primarySportKey,
       eventPage,
-      sandbox ? null : eventRange.from,
-      sandbox ? null : eventRange.to,
+      sandbox ? null : eventStatus,
     ],
     enabled:
       !!org &&
@@ -129,7 +120,7 @@ function OrganizationCommunityPage(props: Props) {
       (section === "overview" || section === "events"),
     queryFn: async ({ signal }) => {
       const response = await pageFetch(
-        `/sport-event/organization/${encodeURIComponent(orgId)}?page=${eventPage}&limit=12&order=DESC&sortBy=startDate${sandbox ? "" : `&from=${encodeURIComponent(eventRange.from)}&to=${encodeURIComponent(eventRange.to)}`}`,
+        sandbox ? `/sport-event/organization/${encodeURIComponent(orgId)}?page=${eventPage}&limit=12&order=DESC&sortBy=startDate` : `/sport-event?organizationId=${encodeURIComponent(orgId)}&sportKey=${encodeURIComponent(primarySportKey)}&page=${eventPage}&limit=12&order=${eventStatus === "past" ? "DESC" : "ASC"}&sortBy=startDate&status=${eventStatus}`,
         { method: "GET", skipAuth: true, noRefresh: true, signal },
       );
       const json = await response.json();
@@ -170,7 +161,7 @@ function OrganizationCommunityPage(props: Props) {
     }).catch(() => {});
   }, [org?.id, primarySportKey, scope]);
   useEffect(() => {
-    if (section !== "events") setEventPage(1);
+    if (section !== "events") { setEventPage(1); setEventStatus("upcoming"); }
   }, [section, scope, orgId]);
   function selectSection(next: OrganizationSection) {
     if (next === "overview" || next === "events") setEventPage(1);
@@ -292,7 +283,13 @@ function OrganizationCommunityPage(props: Props) {
             className="org-community-panel"
             aria-label={`${org.name} ${currentLabel}`}
           >
-            {section === "overview" && (
+            {section === "overview" && !sandbox && (
+              <EditorialOrganizationOverview id={org.id} sport={primarySportKey} team={team}
+                eventsHref={sectionHref("events")} seasonsHref={sectionHref("competition")} newsHref={sectionHref("updates")} photosHref={sectionHref("gallery")}
+                events={hasEvents ? <><EventStatus query={eventsQuery} empty="No upcoming events are published."/><OrganizationEventCards events={highlights} organizationId={org.id} sport={primarySportKey}/></> : <p>No event schedule is published.</p>}
+              />
+            )}
+            {section === "overview" && !!sandbox && (
               <div className="org-community-overview">
                 <section className="cl-org-shortcut-section">
                   <div className="sport-section-heading">
@@ -351,15 +348,9 @@ function OrganizationCommunityPage(props: Props) {
                         View events →
                       </Link>
                     </div>
-                    {!team && !sandbox && (
-                      <EventDateScroller
-                        value={eventDay}
-                        onChange={changeEventDay}
-                      />
-                    )}
                     <EventStatus
                       query={eventsQuery}
-                      empty="No events match this date. Choose another day to explore the schedule."
+                      empty="No published events match these filters."
                     />
                     {!eventsQuery.isError && (
                       <OrganizationEventCards
@@ -388,7 +379,6 @@ function OrganizationCommunityPage(props: Props) {
               <TeamGameDirectory
                 sport={primarySportKey}
                 organizationId={org.id}
-                dateBrowsing
               />
             )}
             {section === "events" && !team && (
@@ -402,14 +392,24 @@ function OrganizationCommunityPage(props: Props) {
                   </p>
                 </div>
                 {!sandbox && (
-                  <EventDateScroller
-                    value={eventDay}
-                    onChange={changeEventDay}
-                  />
+                  <div className="editorial-schedule-filters" role="group" aria-label="Event status">
+                    <div className="editorial-schedule-buttons">
+                      {[["upcoming","Upcoming"],["live","Live"],["past","Past events"],["all","All events"]].map(([value,label]) => (
+                      <button key={value} type="button" aria-pressed={eventStatus === value}
+                        onClick={() => { setEventStatus(value); setEventPage(1); }}>{label}</button>
+                    ))}
+                    </div>
+                    <label className="editorial-schedule-select">
+                      <span>Status</span>
+                      <select aria-label="Event status" value={eventStatus} onChange={e => { setEventStatus(e.target.value); setEventPage(1); }}>
+                        {[["upcoming","Upcoming"],["live","Live"],["past","Past events"],["all","All events"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+                      </select>
+                    </label>
+                  </div>
                 )}
                 <EventStatus
                   query={eventsQuery}
-                  empty="No events match this date. Choose another day to explore the schedule."
+                  empty="No published events match these filters."
                 />
                 {!eventsQuery.isError && (
                   <OrganizationEventCards

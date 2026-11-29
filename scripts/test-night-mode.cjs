@@ -70,9 +70,9 @@ vm.runInNewContext(
     },
   },
 );
-assert.equal(themeApi.currentColorMode(), "dark");
+assert.equal(themeApi.currentColorMode(), "light");
 themeApi.applyColorMode();
-assert.equal(document.documentElement.dataset.colorMode, "dark");
+assert.equal(document.documentElement.dataset.colorMode, "light");
 themeApi.setColorMode("light");
 assert.equal(saved, "light");
 assert.equal(themeApi.currentColorMode(), "light");
@@ -87,7 +87,7 @@ listeners.get("storage")({ key: themeApi.COLOR_MODE_KEY });
 assert.equal(document.documentElement.dataset.colorMode, "dark");
 saved = undefined;
 listeners.get("storage")({ key: null });
-assert.equal(themeApi.currentColorMode(), "dark");
+assert.equal(themeApi.currentColorMode(), "light");
 blocked = true;
 themeApi.setColorMode("dark");
 assert.equal(themeApi.currentColorMode(), "dark");
@@ -105,7 +105,7 @@ for (const preference of [undefined, "light", "dark", "invalid"]) {
   );
   assert.equal(
     document.documentElement.dataset.colorMode,
-    preference === "light" ? "light" : "dark",
+    preference === "dark" ? "dark" : "light",
   );
 }
 const lum = (rgb) =>

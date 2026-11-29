@@ -120,9 +120,25 @@ const api = compile("client/src/lib/hubGames.ts", {
   await assert.rejects(api.loadHubGames("basketball"), /match this sport/);
   assert.equal(api.shortName("Crown Town League"), "CTL");
   let enabled = [];
+  const Matchup = compile("client/src/components/team-sports/EditorialMatchup.tsx", {
+    wouter:{Link},
+    "./TeamLogo": {default:()=>null},
+    "./GameCard": {gameStatus:()=>"past",gameHref:(s,se,g,o)=>`/sports/${s}/games/${se}/${g}?org=${o}`},
+    "@/components/admissions/GameTickets": {GameTickets:()=>null},
+    "@/components/sport-hub/SportArtwork": {default:()=>null},
+    "@/assets/sport-banners/basketball-editorial.webp": "basketball.webp",
+    "@/lib/teamSports": {readTeamSeason:()=>{}},
+    "@tanstack/react-query": {useQuery:config=>{enabled.push(config.enabled);return {};}},
+  }).default;
+  let state = ["upcoming", 1], stateIndex = 0, filterQuery;
   const Strip = compile("client/src/components/sport-hub/HubGameCarousel.tsx", {
+    react: {...React, useState: () => {
+      const i = stateIndex++;
+      return [state[i], value => { state[i] = typeof value === "function" ? value(state[i]) : value; }];
+    }},
     wouter: { Link },
     "@/lib/hubGames": { ...api, loadHubGames: async () => [] },
+    "@/components/team-sports/EditorialMatchup": {default:Matchup},
     "@/lib/teamSports": { readTeamSeason: () => {} },
     "@/lib/sportNavigation": nav,
     "@/components/team-sports/TeamLogo": { default: () => null },
@@ -132,7 +148,8 @@ const api = compile("client/src/lib/hubGames.ts", {
     },
     "@tanstack/react-query": {
       useQuery: (config) => {
-        if (config.queryKey[0] === "sport-hub-score-strip")
+        if (config.queryKey[0] === "sport-hub-score-strip") {
+          filterQuery = config;
           return {
             data: {
               total: 1,
@@ -157,18 +174,52 @@ const api = compile("client/src/lib/hubGames.ts", {
               ],
             },
           };
+        }
         enabled.push(config.enabled);
         return {};
       },
     },
   }).default;
   const strip = render(React.createElement(Strip, { sport: "basketball" }));
-  assert(strip.includes("FINAL"));
-  assert(strip.includes('cl-compact-score">0</span>'));
-  assert(strip.includes('cl-compact-score">12</span>'));
+  assert(strip.includes("Upcoming") && strip.includes("Past games") && strip.includes("View full schedule"));
+  assert(!strip.includes("Choose date"));
+  assert.deepEqual(filterQuery.queryKey, ["sport-hub-score-strip", "basketball", "upcoming", 1]);
+  mode = "current";
+  calls = [];
+  await filterQuery.queryFn();
+  assert(new URL("https://test" + calls[0]).searchParams.get("status") === "upcoming");
+  assert(!calls[0].includes("from=") && !calls[0].includes("to="));
+  state = ["upcoming", 3]; stateIndex = 0;
+  const tree = Strip({sport:"basketball"});
+  function find(node, predicate) {
+    if (!node || typeof node !== "object") return undefined;
+    if (predicate(node)) return node;
+    for (const child of React.Children.toArray(node.props?.children)) {
+      const found = find(child, predicate); if (found) return found;
+    }
+  }
+  find(tree, n => n.type === "button" && n.props.children === "Past games").props.onClick();
+  assert.deepEqual(state, ["past", 1]);
+  state = ["past", 4]; stateIndex = 0;
+  const mobileTree = Strip({sport:"basketball"});
+  const dropdown = find(mobileTree, n => n.type === "select" && n.props["aria-label"] === "Game status");
+  assert(dropdown && dropdown.props.value === "past");
+  dropdown.props.onChange({target:{value:"live"}});
+  assert.deepEqual(state, ["live", 1]);
+  stateIndex = 0; Strip({sport:"basketball"});
+  await filterQuery.queryFn();
+  assert(new URL("https://test" + calls.at(-1)).searchParams.get("status") === "live");
+  state = ["past", 1];
+  stateIndex = 0; Strip({sport:"basketball"});
+  await filterQuery.queryFn();
+  assert(new URL("https://test" + calls.at(-1)).searchParams.get("status") === "past");
+
+  assert(strip.includes("Final"));
+  assert(strip.includes('<b>0</b>'));
+  assert(strip.includes('<b>12</b>'));
   assert(strip.indexOf("Away Team") < strip.lastIndexOf("Home Team"));
   assert.deepEqual(enabled, [false]);
-  assert(strip.includes("Previous games") && strip.includes("Next games"));
+  assert(strip.includes("editorial-matchup-list") && strip.includes("VS"));
   console.log(
     "PASS sport registration destinations, six hub sections, live/upcoming ordering, latest-page results fallback, sport isolation, zero scores and no unnecessary record requests.",
   );

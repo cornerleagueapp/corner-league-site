@@ -1,8 +1,4 @@
 import { seasonHref } from "@/lib/seasonNavigation";
-import EventDateScroller, {
-  useEventDay,
-} from "@/components/events/EventDateScroller";
-import { dayWindow } from "@/lib/eventDay";
 import NationwideMap from "@/components/landing/NationwideMap";
 import EventOrganizationFilter from "@/components/sport-hub/EventOrganizationFilter";
 import { sportVisual } from "@/lib/sportVisuals";
@@ -26,18 +22,14 @@ type Page = {
 export default function TeamGameDirectory({
   sport,
   organizationId,
-  dateBrowsing = false,
 }: {
   sport: string;
   organizationId?: string;
-  dateBrowsing?: boolean;
 }) {
   const [year, setYear] = useState(""),
-    [status, setStatus] = useState("all"),
+    [status, setStatus] = useState("upcoming"),
     [page, setPage] = useState(1),
     [selectedOrg, setSelectedOrg] = useState("");
-  const [day, setDay] = useEventDay();
-  const range = dateBrowsing ? dayWindow(day) : null;
   const scopedOrg = organizationId || selectedOrg;
   const q = useQuery({
     queryKey: [
@@ -47,8 +39,6 @@ export default function TeamGameDirectory({
       year,
       status,
       page,
-      range?.from,
-      range?.to,
     ],
     queryFn: async () => {
       const params = new URLSearchParams({
@@ -57,11 +47,7 @@ export default function TeamGameDirectory({
         page: String(page),
         limit: "12",
       });
-      if (year && !dateBrowsing) params.set("year", year);
-      if (range) {
-        params.set("from", range.from);
-        params.set("to", range.to);
-      }
+      if (year) params.set("year", year);
       if (scopedOrg) params.set("organizationId", scopedOrg);
       const d = await publicSportData<Page>(`/team-sports/games?${params}`);
       if (
@@ -77,6 +63,7 @@ export default function TeamGameDirectory({
       return d;
     },
     staleTime: 30000,
+    refetchInterval: status === "live" ? 30000 : false,
     retry: false,
   });
   return (
@@ -90,15 +77,6 @@ export default function TeamGameDirectory({
           {q.data ? `${q.data.total} matchups` : ""}
         </span>
       </div>
-      {dateBrowsing && (
-        <EventDateScroller
-          value={day}
-          onChange={(value) => {
-            setDay(value);
-            setPage(1);
-          }}
-        />
-      )}
       <div className="cl-sport-filters">
         {!organizationId && (
           <EventOrganizationFilter
@@ -126,28 +104,26 @@ export default function TeamGameDirectory({
             ))}
           </select>
         </label>
-        {!dateBrowsing && (
-          <label>
-            Year
-            <select
-              value={year}
-              onChange={(e) => {
-                setYear(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="">All years</option>
-              {Array.from(
-                { length: 21 },
-                (_, i) => new Date().getFullYear() + 5 - i,
-              ).map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        <label>
+          Year
+          <select
+            value={year}
+            onChange={(e) => {
+              setYear(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All years</option>
+            {Array.from(
+              { length: 21 },
+              (_, i) => new Date().getFullYear() + 5 - i,
+            ).map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       <p className="text-sm text-cl-muted">
         Times are shown in your local time zone. Live labels follow the
@@ -166,9 +142,7 @@ export default function TeamGameDirectory({
         </div>
       ) : !q.data.items.length ? (
         <p className="cl-sport-empty">
-          {dateBrowsing
-            ? "No published games on this date match your filters. Try another day or choose All games."
-            : "No published games match these filters."}
+          No published games match these filters.
         </p>
       ) : (
         <div className="cl-game-grid">

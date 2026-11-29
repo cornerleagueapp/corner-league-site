@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import OrganizationSummary from "@/components/team-sports/OrganizationSummary";
 import { OrganizationFollowButton } from "@/components/community/OrganizationFollowing";
 import SportArtwork from "@/components/sport-hub/SportArtwork";
@@ -83,7 +84,7 @@ export default function ConsumerBrandingHero({
   const header = brandingImage(data?.effectiveHeaderImageUrl, !!sandbox),
     logo = brandingImage(data?.effectiveLogoUrl, !!sandbox);
   return (
-    <section aria-label={`${name} branding`} className="sport-branding-hero">
+    <section aria-label={`${name} branding`} className="sport-branding-hero" data-branding-kind={kind}>
       <BrandingImage
         key={header ?? "stock-header"}
         src={header}
@@ -118,10 +119,10 @@ export default function ConsumerBrandingHero({
             {name}
           </Heading>
           {kind === "organization" && !sandbox && (
-            <OrganizationFollowButton
-              key={organizationId}
-              organizationId={organizationId}
-            />
+            <div className="editorial-org-actions">
+              <OrganizationFollowButton key={organizationId} organizationId={organizationId} />
+              <Link href={`/box-office/${encodeURIComponent(organizationId)}`} className="editorial-ticket-action">Get tickets</Link>
+            </div>
           )}
         </div>
         {kind === "organization" && !sandbox && (

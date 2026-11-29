@@ -8,6 +8,7 @@ import { discovery, DiscoveryItem } from "./api";
 import { DiscoveryCard } from "./DiscoveryCards";
 import FeedPagination from "./FeedPagination";
 import "./discovery.css";
+import { SportIcon } from "@/components/navigation/SportIcon";
 import { AllSportsHero } from "./AllSportsHero";
 
 type FeedPage = {
@@ -87,6 +88,13 @@ function AllSportsFeed() {
   }
   return (
     <main className="discovery-page">
+      <div className="editorial-upcoming" aria-label="Upcoming events">
+        <strong>Upcoming</strong>
+        {first?.upcoming.length ? first.upcoming.slice(0, 5).map(item => <Link key={item.id} href={item.href}>
+          <SportIcon sport={item.sport || "all"} /><span><small>{item.sport?.replace(/-/g, " ") || "Event"}</small><b>{item.name}</b></span>
+          {item.date && <time dateTime={item.date}>{new Date(item.date).toLocaleString(undefined, {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</time>}
+        </Link>) : <span className="editorial-ticker-empty">{feed.isPending ? "Loading upcoming events…" : feed.isError ? "Events unavailable" : "Explore published schedules across every sport."}</span>}
+      </div>
       <AllSportsHero />
       <div className="discovery-home-columns">
         <section
@@ -97,7 +105,7 @@ function AllSportsFeed() {
           <div className="discovery-section-title discovery-latest-title">
             <div>
               <h2 ref={heading} tabIndex={-1}>
-                Latest
+                Latest stories
               </h2>
               <p>All sources · Newest published first</p>
             </div>
@@ -120,13 +128,13 @@ function AllSportsFeed() {
               organizations and events.
             </p>
           ) : (
-            items.map((i) =>
-              i.kind === "local" && i.local ? (
-                <LocalDiscoveryCard key={i.id} item={i.local} />
-              ) : (
-                <DiscoveryCard key={i.id} item={i} feed />
-              ),
-            )
+            <div className="editorial-story-grid">
+              {items.map((i, index) => (
+                <div key={i.id} className={index === 0 ? "editorial-lead-story" : "editorial-story"}>
+                  {i.kind === "local" && i.local ? <LocalDiscoveryCard item={i.local} /> : <DiscoveryCard item={i} feed />}
+                </div>
+              ))}
+            </div>
           )}
           {current?.localDiscoveryUnavailable && (
             <p role="status" className="discovery-note">

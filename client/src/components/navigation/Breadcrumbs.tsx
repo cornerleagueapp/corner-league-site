@@ -17,10 +17,10 @@ export function BreadcrumbTrail({ items }: { items: Breadcrumb[] }) {
             {item.href ? (
               <Link href={item.href}>
                 {index === 0 && <Home size={14} aria-hidden="true" />}
-                {item.label}
+                <span className="consumer-breadcrumb-label">{item.label}</span>
               </Link>
             ) : (
-              <span aria-current="page">{item.label}</span>
+              <span aria-current="page"><span className="consumer-breadcrumb-label">{item.label}</span></span>
             )}
           </li>
         ))}

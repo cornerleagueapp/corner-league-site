@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { sportVisual, SPORT_VISUALS } from "./sportVisuals";
+import { SPORT_VISUALS } from "./sportVisuals";
 
 export type SportTheme = {
   accent: string;
@@ -21,14 +21,14 @@ export function sportTheme(key: string): SportTheme {
     : SPORT_THEMES["jet-ski"];
 }
 export function sportThemeStyle(key: string): CSSProperties {
-  const theme = sportVisual(key);
+  void key;
   return {
-    "--cl-sport-accent": theme.accent,
-    "--cl-sport-bright": theme.bright,
-    "--cl-accent": theme.accent,
-    "--sport-nav": theme.nav,
-    "--sport-nav-ink": theme.navInk,
-    "--sport-nav-muted": theme.navMuted,
-    "--sport-nav-accent": key === "hockey" ? theme.accent : theme.bright,
+    "--cl-sport-accent": "113 54 164",
+    "--cl-sport-bright": "208 166 255",
+    "--cl-accent": "113 54 164",
+    "--sport-nav": "17 19 24",
+    "--sport-nav-ink": "247 246 249",
+    "--sport-nav-muted": "190 190 202",
+    "--sport-nav-accent": "208 166 255",
   } as CSSProperties;
 }

@@ -1,35 +1,18 @@
-import EventDateScroller, {
-  useEventDay,
-} from "@/components/events/EventDateScroller";
-import { dayWindow } from "@/lib/eventDay";
-import TeamLogo from "@/components/team-sports/TeamLogo";
-import { gameHref } from "@/components/team-sports/GameCard";
-import { useRef, useState } from "react";
+import EditorialMatchup from "@/components/team-sports/EditorialMatchup";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { hubGamePage, shortName, type HubGame } from "@/lib/hubGames";
-import { readTeamSeason } from "@/lib/teamSports";
-import { sportOrganization } from "@/lib/sportNavigation";
-import { gameStatus } from "@/components/team-sports/GameCard";
+import { hubGamePage } from "@/lib/hubGames";
 export default function HubGameCarousel({ sport }: { sport: string }) {
-  const [day, setDay] = useEventDay();
+  const [status, setStatus] = useState("upcoming");
   const [page, setPage] = useState(1);
-  const range = dayWindow(day);
-  const strip = useRef<HTMLDivElement>(null);
   const q = useQuery({
-    queryKey: ["sport-hub-score-strip", sport, range.from, range.to, page],
-    queryFn: () => hubGamePage(sport, "all", page, range),
+    queryKey: ["sport-hub-score-strip", sport, status, page],
+    queryFn: () => hubGamePage(sport, status, page),
     staleTime: 30000,
+    refetchInterval: status === "live" ? 30000 : false,
     retry: false,
   });
-  const slide = (direction: number) =>
-    strip.current?.scrollBy({
-      left: direction * Math.min(260, strip.current.clientWidth),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
   return (
     <section
       id="upcoming-events"
@@ -41,16 +24,35 @@ export default function HubGameCarousel({ sport }: { sport: string }) {
           <p className="cl-eyebrow">Around your sport</p>
           <h2>Scores & schedule</h2>
         </div>
-        <Link href={`/sports/${sport}/events`}>All events →</Link>
+        <Link href={`/sports/${sport}/events`}>View full schedule →</Link>
       </div>
-      <EventDateScroller
-        value={day}
-        onChange={(value) => {
-          setDay(value);
-          setPage(1);
-          strip.current?.scrollTo({ left: 0 });
-        }}
-      />
+      <div className="editorial-schedule-filters" role="group" aria-label="Game status">
+        <div className="editorial-schedule-buttons">
+          {[
+          ["upcoming", "Upcoming"],
+          ["live", "Live"],
+          ["past", "Past games"],
+          ["all", "All games"],
+          ["cancelled", "Cancelled"],
+        ].map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={status === value}
+            onClick={() => { setStatus(value); setPage(1); }}>{label}</button>
+        ))}
+        </div>
+        <label className="editorial-schedule-select">
+          <span>Status</span>
+          <select aria-label="Game status" value={status} onChange={e => { setStatus(e.target.value); setPage(1); }}>
+            {[
+          ["upcoming", "Upcoming"],
+          ["live", "Live"],
+          ["past", "Past games"],
+          ["all", "All games"],
+          ["cancelled", "Cancelled"],
+        ].map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <span className="editorial-schedule-count" role="status">{q.data ? `${q.data.total} ${q.data.total === 1 ? "game" : "games"}` : ""}</span>
+      </div>
       {q.isPending ? (
         <p role="status" className="cl-hub-empty">
           Loading games…
@@ -62,40 +64,19 @@ export default function HubGameCarousel({ sport }: { sport: string }) {
         </div>
       ) : !q.data.items.length ? (
         <p className="cl-hub-empty">
-          No published games for this date. Choose another day to explore the
-          schedule.
+          No {status === "all" ? "published" : status} games to show. Choose another game status or view the full schedule.
         </p>
       ) : (
         <>
-          <div className="cl-score-carousel">
-            <button aria-label="Previous games" onClick={() => slide(-1)}>
-              <ChevronLeft />
-            </button>
-            <div
-              ref={strip}
-              className="cl-score-strip"
-              tabIndex={0}
-              role="region"
-              aria-label="Game cards, scroll horizontally"
-            >
-              {q.data.items.map((d) => (
-                <CompactGame key={`${d.seasonId}:${d.game.id}`} data={d} />
-              ))}
-            </div>
-            <button aria-label="Next games" onClick={() => slide(1)}>
-              <ChevronRight />
-            </button>
+          <div className="editorial-matchup-list">
+            {q.data.items.map(data => <EditorialMatchup key={`${data.seasonId}:${data.game.id}`} data={data} tickets records />)}
           </div>
-          <p className="cl-hub-caption">
-            Games for your selected local date. Swipe or use the card arrows for
-            more.
-          </p>
         </>
       )}
-      {(page > 1 || (q.data?.total || 0) > 6) && (
+      {(page > 1 || (q.data?.total || 0) > (q.data?.limit || 6)) && (
         <nav
           className="cl-sport-pagination"
-          aria-label="Selected date game pages"
+          aria-label="Game pages"
         >
           <button
             disabled={page === 1 || q.isFetching}
@@ -105,7 +86,7 @@ export default function HubGameCarousel({ sport }: { sport: string }) {
           </button>
           <span>Page {page}</span>
           <button
-            disabled={q.isFetching || page * 6 >= (q.data?.total || 0)}
+            disabled={q.isFetching || page * (q.data?.limit || 6) >= (q.data?.total || 0)}
             onClick={() => setPage((p) => p + 1)}
           >
             Next page
@@ -113,72 +94,5 @@ export default function HubGameCarousel({ sport }: { sport: string }) {
         </nav>
       )}
     </section>
-  );
-}
-function CompactGame({ data: d }: { data: HubGame }) {
-  const scored =
-    d.result?.status === "final" || d.result?.status === "in-progress";
-  const season = useQuery({
-    queryKey: ["hub-team-records", d.sportKey, d.organizationId, d.seasonId],
-    queryFn: () => readTeamSeason(d.seasonId, d.organizationId, d.sportKey),
-    enabled: !scored,
-    staleTime: 60000,
-    retry: false,
-  });
-  const date = new Date(d.game.startsAt),
-    status = gameStatus(d.game, d.result);
-  const teams = [d.game.awayTeamId, d.game.homeTeamId];
-  return (
-    <Link
-      className="cl-compact-game"
-      href={gameHref(d.sportKey, d.seasonId, d.game.id, d.organizationId)}
-      aria-label={`${d.teams.map((t) => t.name).join(" versus ")}, ${date.toLocaleString()}`}
-    >
-      <div className="cl-compact-game-meta">
-        <time dateTime={d.game.startsAt}>
-          {date.toLocaleDateString(undefined, {
-            month: "short",
-            day: "numeric",
-          })}{" "}
-          ·{" "}
-          {scored
-            ? status === "live"
-              ? "LIVE"
-              : "FINAL"
-            : date.toLocaleTimeString(undefined, {
-                hour: "numeric",
-                minute: "2-digit",
-                timeZoneName: "short",
-              })}
-        </time>
-        <abbr title={d.organizationName}>{shortName(d.organizationName)}</abbr>
-      </div>
-      {teams.map((id, i) => {
-        const team = d.teams.find((t) => t.id === id),
-          record = season.data?.standings
-            .flatMap((v) => v.rows)
-            .find((r) => r.teamId === id);
-        return (
-          <div className="cl-compact-team" key={id}>
-            <TeamLogo team={team} />
-            <strong title={team?.name}>
-              {team?.name || "To be determined"}
-            </strong>
-            <span className={scored ? "cl-compact-score" : "cl-compact-record"}>
-              {scored
-                ? i === 0
-                  ? d.result!.awayScore
-                  : d.result!.homeScore
-                : record
-                  ? `${record.wins}–${record.losses}${record.draws ? `–${record.draws}` : ""}`
-                  : "—"}
-            </span>
-          </div>
-        );
-      })}
-      <span className="sr-only">
-        {scored ? "Updated score" : "Season record; dash means unavailable"}
-      </span>
-    </Link>
   );
 }

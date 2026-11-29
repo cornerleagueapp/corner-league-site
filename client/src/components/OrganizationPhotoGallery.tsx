@@ -22,11 +22,13 @@ export default function OrganizationPhotoGallery({
   athleteId,
   seasonId,
   canRemoveTag = false,
+  previewLimit,
 }: {
   organizationId?: string;
   athleteId?: string;
   seasonId?: string;
   canRemoveTag?: boolean;
+  previewLimit?: number;
 }) {
   const id = organizationId || athleteId;
   if (!id) return null;
@@ -37,6 +39,7 @@ export default function OrganizationPhotoGallery({
       id={id}
       seasonId={seasonId}
       canRemoveTag={canRemoveTag}
+      previewLimit={previewLimit}
     />
   );
 }
@@ -45,10 +48,12 @@ function Gallery({
   id,
   canRemoveTag,
   seasonId,
+  previewLimit,
 }: {
   scope: "organizations" | "athletes";
   id: string;
   canRemoveTag: boolean;
+  previewLimit?: number;
   seasonId?: string;
 }) {
   const { sandbox, fetch: pageFetch } = useOrganizationPageApi();
@@ -147,8 +152,8 @@ function Gallery({
       {!query.isError && query.data && !query.data.items.length ? (
         <p className="mt-4 text-sm text-cl-muted">No published photos yet.</p>
       ) : null}
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {query.data?.items.map((photo) => (
+      <div className={previewLimit ? "editorial-gallery-preview" : "mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"}>
+        {(previewLimit ? query.data?.items.slice(0, previewLimit) : query.data?.items)?.map((photo) => (
           <article
             key={photo.id}
             className="overflow-hidden rounded-2xl border border-cl-border bg-cl-subtle"
@@ -185,7 +190,7 @@ function Gallery({
           </article>
         ))}
       </div>
-      {query.data && query.data.total > 12 ? (
+      {!previewLimit && query.data && query.data.total > 12 ? (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
           <Button
             variant="outline"

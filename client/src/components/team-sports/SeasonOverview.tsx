@@ -1,7 +1,9 @@
 import { Link } from "wouter";
 import type { PublicTeamSeason } from "@/lib/teamSports";
 import { seasonHref } from "@/lib/seasonNavigation";
-import GameCard from "./GameCard";
+import TeamLogo from "./TeamLogo";
+import EditorialMatchup from "./EditorialMatchup";
+
 export default function SeasonOverview({
   season: d,
 }: {
@@ -20,10 +22,10 @@ export default function SeasonOverview({
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
     .slice(0, 3);
   return (
-    <div className="space-y-6">
+    <div className="editorial-season-overview">
       <section
         aria-label="Season summary"
-        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+        className="editorial-season-stats grid grid-cols-2 gap-3 lg:grid-cols-4"
       >
         {[
           ["Teams", d.teams.length],
@@ -54,7 +56,7 @@ export default function SeasonOverview({
           </div>
         ))}
       </section>
-      <section className="space-y-3">
+      <section className="editorial-season-games space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-bold">Up next</h2>
           <Link
@@ -66,7 +68,7 @@ export default function SeasonOverview({
         </div>
         {upcoming.length ? (
           upcoming.map((g) => (
-            <GameCard
+            <EditorialMatchup artwork
               key={g.id}
               data={{
                 seasonId: d.id,
@@ -88,7 +90,7 @@ export default function SeasonOverview({
           </p>
         )}
       </section>
-      <section className="grid gap-3 sm:grid-cols-2">
+      <section className="editorial-season-links grid gap-3 sm:grid-cols-2">
         <Link
           className="min-h-11 rounded-xl border border-cl-border bg-cl-subtle p-5 font-semibold text-cl-accent"
           href={seasonHref(d.sportKey, d.id, d.organizationId, "standings")}
@@ -105,3 +107,15 @@ export default function SeasonOverview({
     </div>
   );
 }
+
+export function SeasonEditorialRail({season:d}:{season:PublicTeamSeason}) { return (
+<aside className="editorial-season-teams">
+        <h2>Season overview</h2><p className="editorial-season-description">{d.leagueName} · {d.name}</p><p>{d.startsOn} – {d.endsOn}</p><p>{d.teams.length} teams · {d.divisions.length} divisions</p><hr/>
+        <h2>Teams ({d.teams.length})</h2>
+        {d.teams.map(team => <div key={team.id} className="editorial-team-row">
+          <TeamLogo team={team}/>
+          <strong>{team.name}</strong>
+          <small>{d.divisions.find(division => division.id === team.divisionId)?.name}</small>
+        </div>)}
+      </aside>
+); }

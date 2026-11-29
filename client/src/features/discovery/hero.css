@@ -36,7 +36,6 @@ html[data-color-mode="dark"] .hero-logo{filter:none;opacity:1}
 .hero-actions a:hover{box-shadow:0 0 0 3px var(--hero-glow)}
 .hero-controls{display:flex;align-items:center;justify-content:center;gap:2px;padding:0 18px 10px}
 .discovery-page .hero-controls button{background:transparent;color:var(--hero-muted);border:0;min-width:44px;min-height:44px;padding:8px;font-size:23px}
-.discovery-page .hero-controls .hero-pause{font-size:12px;margin-left:8px;border:1px solid var(--hero-line)}
 .hero-dot span{display:block;width:8px;height:8px;border-radius:50%;background:var(--hero-muted);margin:auto}
 .hero-dot[aria-pressed=true] span{background:var(--hero-accent);width:22px;border-radius:8px}
 .all-sports-hero :focus-visible{outline:2px solid var(--hero-accent);outline-offset:3px}

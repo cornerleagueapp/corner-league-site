@@ -9,8 +9,6 @@ const API_BASE = process.env.CL_API_URL;
 // Public static routes from src/App.tsx
 const staticRoutes = [
   "/",
-  "/home",
-  "/about",
   "/contact",
   "/terms",
   "/scores",

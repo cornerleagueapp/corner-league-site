@@ -56,6 +56,7 @@ const artwork = compile("client/src/components/sport-hub/SportArtwork.tsx", {
 const component = compile(
   "client/src/components/branding/ConsumerBrandingHero.tsx",
   {
+    "@/components/team-sports/OrganizationSummary": { __esModule: true, default: () => null },
     "@/components/community/OrganizationFollowing": { OrganizationFollowButton: () => React.createElement("button", {}, "Follow organization") },
     "@/components/sport-hub/SportArtwork": artwork,
     "@/lib/sportVisuals": visuals,

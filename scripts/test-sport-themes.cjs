@@ -51,7 +51,8 @@ for (const [key, palette] of Object.entries(SPORT_THEMES)) {
     contrast(palette.bright, "3 9 19") >= 4.5,
     `${key} dark navigation accents`,
   );
-  assert.equal(sportThemeStyle(key)["--cl-accent"], palette.accent);
+  assert.equal(sportThemeStyle(key)["--cl-accent"], "113 54 164");
+  assert.deepEqual(sportThemeStyle(key),sportThemeStyle("basketball"));
 }
 assert.equal(sportTheme("unknown"), SPORT_THEMES["jet-ski"]);
 assert.equal(sportTheme("__proto__"), SPORT_THEMES["jet-ski"]);

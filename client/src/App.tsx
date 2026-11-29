@@ -56,7 +56,6 @@ import {
   ensureFreshAuthSession,
 } from "@/lib/apiClient";
 
-import Home from "@/pages/landing/home";
 import ScoresPage from "@/pages/scores";
 import ScoresLandingPage from "@/pages/landing/scores-landing";
 import Clubs from "@/pages/clubs/clubs";
@@ -498,8 +497,8 @@ function Router() {
           </ErrorBoundary>
         </AppShell>
       </Route>
-      <Route path="/home" component={Home} />
-      <Route path="/about" component={Home} />
+      <Route path="/home"><Redirect to="/" /></Route>
+      <Route path="/about"><Redirect to="/" /></Route>
       <Route path="/concessions/:organizationId">
         {(p) => (
           <AppShell guestMode>

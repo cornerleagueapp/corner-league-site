@@ -12,8 +12,8 @@ function stored(): ColorMode | undefined {
   }
 }
 export function currentColorMode(): ColorMode {
-  if (typeof window === "undefined") return "dark";
-  return stored() ?? "dark";
+  if (typeof window === "undefined") return "light";
+  return stored() ?? "light";
 }
 export function applyColorMode() {
   if (typeof document === "undefined") return;
@@ -65,6 +65,6 @@ export function useColorMode() {
   return useSyncExternalStore(
     subscribe,
     currentColorMode,
-    () => "dark" as ColorMode,
+    () => "light" as ColorMode,
   );
 }

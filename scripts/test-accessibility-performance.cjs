@@ -272,6 +272,9 @@ function text(node) {
     "./NavbarSearch": { default: () => null, __esModule: true },
     "./ColorModeToggle": { default: () => null, __esModule: true },
     "./SportNavigation": { DesktopExploreNavigation: () => null },
+    "./SportIcon": { SportIcon: () => null },
+    "@/lib/sportNavigation": { sportHub: key => "/sports/" + key },
+    "@/components/community/DirectMessageCount": { useUnreadMessages: () => ({ data: { unreadCount: 0 } }) },
     "@/components/community/AccountAvatar": compile("client/src/components/community/AccountAvatar.tsx"),
     "@/features/organization-admin/hooks/useMyOrganizationAdminOrganizations": {
       useMyOrganizationAdminOrganizations: () => ({ isSuccess: true, isError: false, data: { organizations: [] } }),
@@ -414,13 +417,6 @@ function text(node) {
   assert.equal(all(failure, (n) => n.props?.role === "alert").length, 1);
   all(failure, (n) => n.type === "button")[0].props.onClick();
   assert(exited);
-  const home = fs.readFileSync(
-    path.resolve(__dirname, "../client/src/pages/landing/home.tsx"),
-    "utf8",
-  );
-  assert(home.includes("<DeferredPromoVideo"));
-  assert(home.includes("aria-pressed={motionPaused}"));
-  assert(home.includes('loading={imgIndex === 0 ? "eager" : "lazy"}'));
   const css = fs.readFileSync(
     path.resolve(__dirname, "../client/src/index.css"),
     "utf8",

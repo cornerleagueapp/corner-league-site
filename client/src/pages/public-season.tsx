@@ -1,3 +1,4 @@
+import { SeasonEditorialRail } from "@/components/team-sports/SeasonOverview";
 import SeasonRulebooks from "@/components/team-sports/SeasonRulebooks";
 import { useEffect, useRef } from "react";
 import { Link, useRoute, useSearch } from "wouter";
@@ -80,7 +81,8 @@ export default function PublicSeasonPage() {
           { label: `${d.leagueName} · ${d.name}` },
         ]}
       />
-      <section className="min-w-0 rounded-2xl border border-cl-border bg-cl-surface p-4 sm:p-6">
+      <div className={tab==="overview"?"editorial-season-page":"editorial-season-single"}>
+      <section className="editorial-season-main min-w-0">
         <h1 className="sr-only">
           {d.leagueName} · {d.name}
         </h1>
@@ -93,7 +95,7 @@ export default function PublicSeasonPage() {
               <nav
                 ref={navigationRef}
                 aria-label="Season sections"
-                className="flex min-w-0 gap-2 overflow-x-auto border-y border-cl-border py-3"
+                className="editorial-section-tabs flex min-w-0 gap-2 overflow-x-auto border-y border-cl-border py-3"
               >
                 {seasonTabs.map(([key, label]) => (
                   <Link
@@ -111,6 +113,8 @@ export default function PublicSeasonPage() {
           }
         />
       </section>
+      {tab==="overview" && <SeasonEditorialRail season={d}/>}
+      </div>
     </main>
   );
 }

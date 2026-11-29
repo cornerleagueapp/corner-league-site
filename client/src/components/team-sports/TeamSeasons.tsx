@@ -239,7 +239,7 @@ export function SeasonDetails({
           <div className="flex flex-wrap gap-2">
             <Link
               href={`/tickets/season/${encodeURIComponent(d.id)}?org=${encodeURIComponent(d.organizationId)}&sport=${encodeURIComponent(d.sportKey)}`}
-              className="inline-flex min-h-11 items-center rounded-xl border border-cl-border px-4 font-semibold"
+              className="editorial-ticket-action inline-flex min-h-11 items-center rounded-xl border border-cl-border px-4 font-semibold"
             >
               Get tickets
             </Link>
