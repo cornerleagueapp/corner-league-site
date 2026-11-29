@@ -3,6 +3,8 @@ export type PassDesign = StudioDesign;
 import { apiFetch } from "./apiClient";
 import { unwrapSportData } from "./sportRegistration";
 export type AdmissionType = {
+  paymentMethods?: ("stripe" | "square" | "pay_at_event")[];
+  preferredPaymentMethod?: "stripe" | "square";
   coverage?: { key: string; startsAt: string; endsAt: string }[] | null;
   design?: PassDesign | null;
   id: string;
@@ -144,4 +146,25 @@ export async function saveAdmissionWallet(
     a.remove();
     setTimeout(() => URL.revokeObjectURL(href), 60000);
   }
+}
+
+export function admissionPaymentUrl(value: string) {
+  const u = new URL(value);
+  if (
+    u.protocol !== "https:" ||
+    u.username ||
+    u.password ||
+    u.port ||
+    ![
+      "checkout.stripe.com",
+      "square.link",
+      "sandbox.square.link",
+      "squareup.com",
+      "connect.squareupsandbox.com",
+    ].includes(u.hostname)
+  )
+    throw new Error(
+      "The payment link is invalid. Please retry from your ticket order.",
+    );
+  return u.href;
 }

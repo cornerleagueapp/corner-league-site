@@ -1,3 +1,8 @@
+import {
+  PaymentMethodPicker,
+  selectedAdmissionProvider,
+} from "@/components/admissions/PaymentMethodPicker";
+import { admissionPaymentUrl } from "@/lib/admissions";
 import cornerLeagueLogo from "@assets/CL_Logo.png";
 import { useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -49,6 +54,9 @@ export function GuestAdmission({ eventKey }: { eventKey: string }) {
     [quantities, setQuantities] = useState<Record<string, number>>({}),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [paymentMethods, setPaymentMethods] = useState<Record<string, string>>(
+    {},
+  );
   const active = useRef(false);
   const retry = useRef<{ signature: string; id: string } | null>(null);
   async function checkout(
@@ -58,6 +66,11 @@ export function GuestAdmission({ eventKey }: { eventKey: string }) {
   ) {
     event.preventDefault();
     if (active.current) return;
+    const provider = selectedAdmissionProvider(type, paymentMethods[type.id]);
+    if (type.priceCents > 0 && !provider) {
+      setError("Choose how to pay for this ticket.");
+      return;
+    }
     active.current = true;
     setBusy(true);
     setError("");
@@ -66,6 +79,7 @@ export function GuestAdmission({ eventKey }: { eventKey: string }) {
       quantity: count,
       typeId: type.id,
       revision: type.revision,
+      ...(type.priceCents > 0 ? { provider } : {}),
     };
     const signature = JSON.stringify(input);
     if (retry.current?.signature !== signature)
@@ -78,21 +92,27 @@ export function GuestAdmission({ eventKey }: { eventKey: string }) {
             requestId: retry.current.id,
           })
         ).json(),
-      ) as { url?: string; state?: string; free?: boolean };
+      ) as { url?: string; state?: string; free?: boolean; provider?: string };
       if (data.free && data.state === "paid") {
         window.location.assign("/guest-admission-complete");
         return;
       }
-      if (
-        !data.url ||
-        new URL(data.url).origin !== "https://checkout.stripe.com"
-      ) {
+      if (!data.url) {
         if (data.state === "expired") retry.current = null;
         throw new Error(
-          "This checkout is no longer open. If you paid, check your email for your passes.",
+          "This checkout is closed. If you paid, check your email for your passes.",
         );
       }
-      window.location.assign(data.url);
+      if (data.provider === "pay_at_event") {
+        const u = new URL(data.url);
+        if (
+          u.protocol !== "https:" ||
+          !/^#[A-Za-z0-9_-]{43}$/.test(u.hash) ||
+          !/^\/guest-passes\/[a-f0-9-]{36}$/.test(u.pathname)
+        )
+          throw new Error("Invalid reservation link.");
+        window.location.assign(u.pathname + u.hash);
+      } else window.location.assign(admissionPaymentUrl(data.url));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -247,6 +267,15 @@ export function GuestAdmission({ eventKey }: { eventKey: string }) {
                       {type.taxBps ? ` + ${type.taxBps / 100}% tax` : ""}
                     </small>
                   </p>
+                  {bookable && type.priceCents > 0 && (
+                    <PaymentMethodPicker
+                      type={type}
+                      value={paymentMethods[type.id]}
+                      onChange={(v) =>
+                        setPaymentMethods((old) => ({ ...old, [type.id]: v }))
+                      }
+                    />
+                  )}
                   {bookable && (
                     <div className="cl-box-office__fields">
                       <label>
@@ -294,7 +323,12 @@ export function GuestAdmission({ eventKey }: { eventKey: string }) {
                       : bookable
                         ? type.priceCents === 0
                           ? "Reserve free passes →"
-                          : "Continue to payment →"
+                          : selectedAdmissionProvider(
+                                type,
+                                paymentMethods[type.id],
+                              ) === "pay_at_event"
+                            ? "Reserve · pay at event →"
+                            : "Continue to payment →"
                         : admissionAvailability(type)}
                   </button>
                 </form>
@@ -341,6 +375,7 @@ export function GuestPasses({ orderId }: { orderId: string }) {
       unwrapSportData(await (await request(path, { token })).json()) as {
         state: string;
         tickets: Ticket[];
+        order?: { provider: string; totalCents: number; expiresAt: string };
         wallets: { apple: boolean; google: boolean };
       },
     retry: false,
@@ -348,6 +383,18 @@ export function GuestPasses({ orderId }: { orderId: string }) {
   });
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  async function cancelReservation() {
+    setBusy(true);
+    setError("");
+    try {
+      await request(path + "/cancel", { token });
+      await passes.refetch();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   async function wallet(ticket: Ticket, provider: "apple" | "google") {
     setBusy(true);
     setError("");
@@ -403,6 +450,38 @@ export function GuestPasses({ orderId }: { orderId: string }) {
           {error}
         </p>
       )}
+      {passes.data?.order?.provider === "pay_at_event" &&
+        passes.data.state === "awaiting_payment" && (
+          <section className="admission-card p-5" role="status">
+            <h2 className="text-xl font-bold">
+              Unpaid reservation · pay at the event
+            </h2>
+            <p>Reservation {orderId}</p>
+            <p>
+              Amount due: {(passes.data.order.totalCents / 100).toFixed(2)} USD.
+              Pay the organizer before receiving entry passes.
+            </p>
+            <p>
+              Expires {new Date(passes.data.order.expiresAt).toLocaleString()}.
+              This reservation is not a ticket or proof of payment.
+            </p>
+            <button
+              type="button"
+              className="admission-primary"
+              onClick={() => void passes.refetch()}
+            >
+              Check payment and passes
+            </button>
+            <button
+              type="button"
+              className="admission-primary"
+              disabled={busy}
+              onClick={() => void cancelReservation()}
+            >
+              Cancel unpaid reservation
+            </button>
+          </section>
+        )}
       {passes.data && !passes.data.tickets.length && (
         <p>No passes have been issued for this order.</p>
       )}

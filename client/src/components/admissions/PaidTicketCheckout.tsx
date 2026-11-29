@@ -3,9 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ConcessionDialogContent } from "@/features/concessions/ConcessionDialog";
 import { EmbeddedPayment } from "@/features/concessions/EmbeddedPayment";
-import { admissionData } from "@/lib/admissions";
+import { admissionData, admissionPaymentUrl } from "@/lib/admissions";
 import "@/features/concessions/concessions.css";
 export type TicketOrder = {
+  provider?: "stripe" | "square" | "pay_at_event";
   id: string;
   state: string;
   quantity: number;
@@ -20,6 +21,7 @@ export type TicketOrder = {
 };
 export type TicketCheckoutResponse = {
   order: TicketOrder;
+  checkoutUrl?: string | null;
   clientSecret: string | null;
   publishableKey: string;
   connectedAccount: string;
@@ -100,13 +102,41 @@ export function PaidTicketCheckout({
           {(order.taxCents / 100).toFixed(2)} · Total $
           {(order.totalCents / 100).toFixed(2)}
         </p>
-        <p role="status">{status(order.state)}</p>
+        <p role="status">
+          {order.provider === "pay_at_event" &&
+          order.state === "awaiting_payment"
+            ? "Unpaid reservation · payment required at the event"
+            : status(order.state)}
+        </p>
+        {order.provider === "pay_at_event" &&
+          order.state === "awaiting_payment" && (
+            <p className="rounded-lg border border-amber-400 bg-amber-50 p-3 text-amber-950">
+              Reservation {order.id}. Pay {(order.totalCents / 100).toFixed(2)}{" "}
+              USD to the organizer before{" "}
+              {new Date(order.expiresAt).toLocaleString()}. No entry QR or
+              Wallet pass is issued until staff confirms payment.
+            </p>
+          )}
+        {order.provider === "square" &&
+          order.state === "awaiting_payment" &&
+          initial.checkoutUrl && (
+            <a
+              className="cc-button"
+              href={admissionPaymentUrl(initial.checkoutUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Continue to Square payment ↗
+            </a>
+          )}
         {order.state === "awaiting_payment" && (
           <>
             <p>
-              Complete payment to receive your passes. Unpaid checkouts can be
-              cancelled below. If sales close during payment, a successful
-              charge will be reconciled and refunded.
+              {order.provider === "pay_at_event"
+                ? "Pay the organizer to receive your passes."
+                : "Complete payment to receive your passes."}{" "}
+              Unpaid checkouts can be cancelled below. If sales close during
+              payment, a successful charge will be reconciled and refunded.
             </p>
             {initial.clientSecret && !q.isError && (
               <EmbeddedPayment

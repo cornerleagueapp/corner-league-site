@@ -1,4 +1,8 @@
 import {
+  PaymentMethodPicker,
+  selectedAdmissionProvider,
+} from "@/components/admissions/PaymentMethodPicker";
+import {
   StudioPass,
   downloadTicketImage,
 } from "@/components/admissions/StudioPass";
@@ -117,9 +121,17 @@ function AdmissionEventPage({
       alive.current = false;
     };
   }, []);
+  const [paymentMethods, setPaymentMethods] = useState<Record<string, string>>(
+    {},
+  );
   async function reserve(t: AdmissionType) {
     if (writing.current || sandboxId) return;
-    const signature = JSON.stringify({ typeId: t.id, quantity });
+    const provider = selectedAdmissionProvider(t, paymentMethods[t.id]);
+    if (t.priceCents > 0 && !provider) {
+      setError("Choose how to pay for this ticket.");
+      return;
+    }
+    const signature = JSON.stringify({ typeId: t.id, quantity, provider });
     if (pending.current.signature !== signature)
       pending.current = { signature, id: admissionRequestId() };
     writing.current = true;
@@ -134,6 +146,7 @@ function AdmissionEventPage({
             quantity,
             requestId: pending.current.id,
             revision: t.revision,
+            provider,
           },
         );
         if (alive.current) setCheckout(r);
@@ -324,6 +337,18 @@ function AdmissionEventPage({
                           passes remaining · Entry {date(t.entryStart)} –{" "}
                           {date(t.entryEnd)}
                         </p>
+                        {isAuthenticated && t.priceCents > 0 && (
+                          <PaymentMethodPicker
+                            type={t}
+                            value={paymentMethods[t.id]}
+                            onChange={(v) =>
+                              setPaymentMethods((old) => ({
+                                ...old,
+                                [t.id]: v,
+                              }))
+                            }
+                          />
+                        )}
                         {isAuthenticated ? (
                           <button
                             className="admission-primary"
@@ -351,7 +376,13 @@ function AdmissionEventPage({
                                       t.capacity - t.issued - (t.reserved || 0),
                                     )
                                   ? "Choose fewer guests"
-                                  : admissionAvailability(t)}
+                                  : t.priceCents > 0 &&
+                                      selectedAdmissionProvider(
+                                        t,
+                                        paymentMethods[t.id],
+                                      ) === "pay_at_event"
+                                    ? "Reserve · pay at event"
+                                    : admissionAvailability(t)}
                           </button>
                         ) : (
                           <Link
@@ -609,7 +640,9 @@ export function TicketPass({
                   event.currentTarget.hidden = true;
                 }}
               />
-              <span className="admission-wallet-fallback">Add to Apple Wallet</span>
+              <span className="admission-wallet-fallback">
+                Add to Apple Wallet
+              </span>
             </button>
           )}
           {wallets.data?.google && (
@@ -622,7 +655,11 @@ export function TicketPass({
             </button>
           )}
         </div>
-        {walletBusy && <p className="admission-wallet-status" role="status">Preparing wallet pass…</p>}
+        {walletBusy && (
+          <p className="admission-wallet-status" role="status">
+            Preparing wallet pass…
+          </p>
+        )}
         {q.isPending ? (
           <p role="status">Loading your pass…</p>
         ) : q.isError ? (

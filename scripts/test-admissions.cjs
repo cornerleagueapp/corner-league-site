@@ -124,7 +124,36 @@ let query = {
 };
 const Link = (p) => React.createElement("a", p, p.children),
   SEO = () => null;
+const picker = compile(
+  "client/src/components/admissions/PaymentMethodPicker.tsx",
+);
+assert.equal(
+  picker.selectedAdmissionProvider({
+    paidCheckoutReady: true,
+    paymentMethods: ["pay_at_event"],
+  }),
+  "",
+);
+assert.equal(
+  picker.selectedAdmissionProvider({
+    paidCheckoutReady: true,
+    paymentMethods: ["square", "pay_at_event"],
+  }),
+  "square",
+);
+assert.equal(
+  picker.selectedAdmissionProvider({ paymentMethods: ["square"] }, "stripe"),
+  "",
+);
+assert.throws(() =>
+  data.admissionPaymentUrl("https://square.link.evil.test/pay"),
+);
+assert.equal(
+  data.admissionPaymentUrl("https://square.link/u/test"),
+  "https://square.link/u/test",
+);
 const page = compile("client/src/pages/admissions/admissions.tsx", {
+  "@/components/admissions/PaymentMethodPicker": picker,
   "@/components/admissions/StudioPass": {
     StudioPass: "studio-pass",
     downloadTicketImage: async () => {},

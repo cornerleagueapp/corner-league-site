@@ -36,6 +36,9 @@ export type TicketBlock = {
   display?: "all" | "web" | "wallet";
 };
 export type StudioDesign = {
+  appleWalletStyle?: "clean" | "background";
+  walletLogo?: string;
+  walletArtwork?: string;
   version?: 1;
   sections?: TicketBlock[];
   font?: "modern" | "editorial" | "athletic";
@@ -158,9 +161,12 @@ export function assetReference(
 export function designImages(d: StudioDesign): string[] {
   return [
     ...new Set(
-      [d.backgroundImage, ...(d.sections || []).map((s) => s.image)].filter(
-        (s): s is string => !!s,
-      ),
+      [
+        d.backgroundImage,
+        d.walletLogo,
+        d.walletArtwork,
+        ...(d.sections || []).map((s) => s.image),
+      ].filter((s): s is string => !!s),
     ),
   ];
 }
@@ -491,6 +497,14 @@ export function renderStudioTicket(
 }
 
 export function studioDesignIssue(d: StudioDesign): string | null {
+  if (
+    d.appleWalletStyle &&
+    !["clean", "background"].includes(d.appleWalletStyle)
+  )
+    return "Choose a supported Apple Wallet appearance.";
+  for (const url of [d.walletLogo, d.walletArtwork])
+    if (url && !assetReference(url))
+      return "Use artwork uploaded through the design studio.";
   try {
     if (d.timeZone) new Intl.DateTimeFormat("en-US", { timeZone: d.timeZone });
   } catch {
