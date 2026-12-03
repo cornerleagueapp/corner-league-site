@@ -1,0 +1,8 @@
+{
+  "deploy": {
+    "install": "npm ci --no-audit --no-fund",
+    "build": "node scripts/build-amplify-qa.mjs",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html"
+}
