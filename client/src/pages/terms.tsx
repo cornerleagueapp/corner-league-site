@@ -39,7 +39,7 @@ export default function TermsPage() {
                 <section aria-labelledby="marketing-privacy">
                   <h2 id="marketing-privacy" className="text-xl font-semibold text-cl-ink mb-3">Optional Corner League email updates</h2>
                   <p className="mb-4">Adults age 18 or older may choose to subscribe to Corner League news, platform updates, and promotions. Subscription is optional and requires email verification. Creating an account, registering for an event, buying merchandise, or contacting support does not automatically subscribe you to these campaigns.</p>
-                  <p className="mb-4">We store your email address and consent history to manage your subscription. Resend processes subscriber contacts and campaign delivery for Corner League. This marketing list is separate from organization customer lists and transactional messages.</p>
+                  <p className="mb-4">We store your email address and consent history to manage your subscription. Amazon SES delivers subscription and campaign emails for Corner League. This marketing list is separate from organization customer lists and transactional messages.</p>
                   <p className="mb-4">Use the unsubscribe or preferences link in a campaign email without signing in. You can cancel an unconfirmed request using the link in its verification email. Marketing opt-out does not stop necessary account messages, receipts, or your organization's communications. Contact us through the support page for questions or privacy requests.</p>
                 </section>
 
