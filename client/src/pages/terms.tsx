@@ -1,40 +1,83 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 
+const sections = [
+  { id: "team-sms", label: "Team SMS terms" },
+  { id: "sms-privacy", label: "SMS privacy policy" },
+  { id: "marketing-privacy", label: "Email updates" },
+  { id: "platform-terms", label: "Platform terms" },
+  { id: "privacy", label: "Data and privacy" },
+];
+
 export default function TermsPage() {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!sections.some((section) => section.id === id)) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cl-canvas via-black to-cl-canvas">
-      <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center mb-8">
-          <Link href="/">
-            <button className="flex items-center gap-2 px-4 py-2 bg-cl-surface hover:bg-cl-subtle text-cl-ink font-medium rounded-md transition-colors">
-              <ArrowLeft size={16} />
-              Back to Home
-            </button>
-          </Link>
-        </div>
+    <main className="min-h-screen bg-cl-canvas text-cl-ink">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-full border border-cl-border bg-cl-surface px-4 py-2 text-sm font-semibold hover:text-cl-accent"
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+          Back to home
+        </Link>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-cl-canvas rounded-lg p-8 backdrop-blur-sm border border-cl-border max-h-[80vh] overflow-y-auto">
-            <h1 className="text-3xl font-bold text-cl-ink mb-6">
-              Terms of Service & Privacy Policy
-            </h1>
+        <header className="mt-6 rounded-3xl border border-cl-border border-t-4 border-t-cl-accent bg-cl-surface p-6 sm:p-10">
+          <h1 className="max-w-3xl text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+            Terms of Service &amp; Privacy Policy
+          </h1>
+          <p className="mt-4 text-sm text-cl-muted">
+            Effective <time dateTime="2025-01-01">January 1, 2025</time>
+          </p>
+        </header>
 
-            <div className="prose prose-invert max-w-none">
-              <div className="text-cl-muted space-y-8">
-                <div className="text-sm text-cl-muted">
-                  <strong>Effective Date:</strong> 01/01/2025
-                  <br />
-                  <strong>Last Updated:</strong> 10/28/2026
-                </div>
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)]">
+          <nav
+            aria-label="On this page"
+            className="rounded-2xl border border-cl-border bg-cl-surface p-4 lg:sticky lg:top-6"
+          >
+            <h2 className="px-2 pb-2 text-sm font-bold">On this page</h2>
+            <ul className="flex flex-wrap gap-1 lg:block lg:space-y-1">
+              {sections.map(({ id, label }) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="block rounded-lg px-2 py-2 text-sm text-cl-muted hover:bg-cl-subtle hover:text-cl-ink"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-                <section id="team-sms" aria-labelledby="team-sms-heading">
-                  <h2 id="team-sms-heading" className="text-xl font-semibold text-cl-ink mb-3">Optional team text alerts</h2>
-                  <p className="mb-4">Players, parents/guardians and other contacts can choose operational SMS alerts for a specific season. Registration does not automatically subscribe a number. Opt-in requires affirmative consent and phone verification. Message frequency varies and message/data rates may apply. SMS consent is not required to register or participate.</p>
-                  <p className="mb-4">We store contact details, consent and verification records and delivery status to provide this feature. Twilio processes phone verification and message delivery. Authorized organization staff can target eligible team contacts. SMS opt-in is not permission for marketing campaigns; mobile information and SMS consent are not shared with third parties or affiliates for marketing or promotional purposes.</p>
-                  <p className="mb-4">Disable a season contact from its Team text alerts preferences, or reply STOP to stop alerts from the shared Corner League sender across seasons. Reply HELP for help or visit our contact page. START removes the sender-level block but does not automatically restore season subscriptions; opt in and verify again. Messages already submitted to the provider may still arrive. SMS is not a guaranteed emergency notification channel.</p>
-                </section>
+          <article className="min-w-0 rounded-3xl border border-cl-border bg-cl-surface px-5 py-7 sm:px-10 sm:py-10">
+            <div className="max-w-3xl space-y-9 text-sm leading-7 text-cl-muted sm:text-base">
+              <section id="team-sms" aria-labelledby="team-sms-heading" className="scroll-mt-6">
+                <h2 id="team-sms-heading" className="mb-3 text-2xl font-bold text-cl-ink">
+                  Optional team text alerts
+                </h2>
+                <p className="mb-4">Players, parents, guardians, and other contacts can opt in to operational text alerts for a specific season, such as schedule changes, cancellations, and venue updates. Opt-in requires affirmative consent and phone verification. Message frequency varies. Message and data rates may apply. SMS consent is optional and is not required to register or participate.</p>
+                <p className="mb-4">Turn off alerts for a season in Team text alerts, or reply <strong className="text-cl-ink">STOP</strong> to stop alerts from the Corner League sender across seasons. Reply <strong className="text-cl-ink">HELP</strong> for help or <Link href="/contact" className="text-cl-ink underline underline-offset-4">contact Corner League</Link>. START removes the sender-level block. To receive season alerts again, opt in and verify your number for that season.</p>
+                <p>Messages already submitted to the provider may still arrive. SMS is not a guaranteed emergency notification channel.</p>
+              </section>
+
+              <section id="sms-privacy" aria-labelledby="sms-privacy-heading" className="scroll-mt-6 border-t border-cl-border pt-7">
+                <h2 id="sms-privacy-heading" className="mb-3 text-2xl font-bold text-cl-ink">
+                  SMS privacy policy
+                </h2>
+                <p className="mb-4">Corner League stores contact details, including a mobile number, consent and verification records, and delivery status to provide team text alerts and honor opt-outs. We use AWS End User Messaging SMS to deliver verification codes and alerts. Authorized organization staff can send operational alerts to eligible team contacts.</p>
+                <p>SMS consent applies to team and season alerts. We do not share mobile numbers or SMS opt-in information with third parties or affiliates for marketing or promotional purposes. For privacy questions, <Link href="/contact" className="text-cl-ink underline underline-offset-4">contact Corner League</Link>.</p>
+              </section>
 
                 <section aria-labelledby="marketing-privacy">
                   <h2 id="marketing-privacy" className="text-xl font-semibold text-cl-ink mb-3">Optional Corner League email updates</h2>
@@ -43,7 +86,7 @@ export default function TermsPage() {
                   <p className="mb-4">Use the unsubscribe or preferences link in a campaign email without signing in. You can cancel an unconfirmed request using the link in its verification email. Marketing opt-out does not stop necessary account messages, receipts, or your organization's communications. Contact us through the support page for questions or privacy requests.</p>
                 </section>
 
-                <section>
+                <section id="platform-terms" className="scroll-mt-6 border-t border-cl-border pt-7">
                   <h2 className="text-xl font-semibold text-cl-ink mb-3">
                     1. Introduction and Acceptance
                   </h2>
@@ -630,7 +673,7 @@ export default function TermsPage() {
                   </p>
                 </section>
 
-                <section>
+                <section id="privacy" className="scroll-mt-6">
                   <h2 className="text-xl font-semibold text-cl-ink mb-3">
                     10. Data Processing and Privacy
                   </h2>
@@ -1169,11 +1212,10 @@ export default function TermsPage() {
                     regulations.
                   </p>
                 </section>
-              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

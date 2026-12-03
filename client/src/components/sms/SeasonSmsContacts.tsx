@@ -353,7 +353,16 @@ export function SeasonSmsContacts({
               rel="noopener noreferrer"
               className="text-primary underline"
             >
-              SMS terms and privacy
+              Team SMS terms
+            </a>
+            {" · "}
+            <a
+              href="/terms#sms-privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              SMS privacy policy
             </a>
           </p>
         </DialogContent>

@@ -64,9 +64,13 @@ export default function SiteFooter() {
       </div>
       <div className="mx-auto mt-9 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-cl-border pt-6 text-xs text-cl-muted">
         <p>© {new Date().getFullYear()} Corner League. All rights reserved.</p>
-        <Link href="/terms" className="hover:text-cl-ink">
-          Terms & privacy
-        </Link>
+        <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/terms" className="hover:text-cl-ink">
+            Terms &amp; privacy
+          </Link>
+          <a href="/terms#team-sms" className="hover:text-cl-ink">Team SMS terms</a>
+          <a href="/terms#sms-privacy" className="hover:text-cl-ink">SMS privacy policy</a>
+        </nav>
       </div>
     </footer>
   );
