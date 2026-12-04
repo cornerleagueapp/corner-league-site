@@ -1,3 +1,4 @@
+import { policyUrl } from "@/legal/policies";
 // pages/settings.tsx
 import SocialPreferences from "@/components/community/SocialPreferences";
 import { useEffect, useRef, useState } from "react";
@@ -47,9 +48,7 @@ export default function Settings() {
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [profilePicFile, setProfilePicFile] = useState<File | null>(null);
-  const [activeSection, setActiveSection] = useState<
-    "profile" | "notifications"
-  >("profile");
+  const [activeSection, setActiveSection] = useState<"profile" | "notifications">("profile");
 
   const nameChanged =
     !!initialProfile &&
@@ -59,22 +58,16 @@ export default function Settings() {
   const usernameChanged =
     !!initialProfile && profileForm.username.trim() !== initialProfile.username;
 
-  const bioChanged =
-    !!initialProfile && (profileForm.bio || "") !== (initialProfile.bio || "");
+  const bioChanged = !!initialProfile && (profileForm.bio || "") !== (initialProfile.bio || "");
 
   const tagsChanged =
     !!initialProfile &&
-    JSON.stringify(profileForm.tags ?? []) !==
-      JSON.stringify(initialProfile.tags ?? []);
+    JSON.stringify(profileForm.tags ?? []) !== JSON.stringify(initialProfile.tags ?? []);
 
   const pictureChanged = !!profilePicFile;
 
   const anythingChanged =
-    nameChanged ||
-    usernameChanged ||
-    bioChanged ||
-    tagsChanged ||
-    pictureChanged;
+    nameChanged || usernameChanged || bioChanged || tagsChanged || pictureChanged;
 
   useEffect(() => {
     let ignore = false;
@@ -264,10 +257,7 @@ export default function Settings() {
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
           <aside className="settings-section-sidebar lg:self-start">
-            <nav
-              aria-label="Settings sections"
-              className="settings-section-nav"
-            >
+            <nav aria-label="Settings sections" className="settings-section-nav">
               <button
                 type="button"
                 onClick={() => setActiveSection("profile")}
@@ -293,16 +283,10 @@ export default function Settings() {
 
           <section
             id="settings-section-content"
-            aria-label={
-              activeSection === "profile"
-                ? "Profile settings"
-                : "Notification settings"
-            }
+            aria-label={activeSection === "profile" ? "Profile settings" : "Notification settings"}
             className="min-w-0"
           >
-            {activeSection === "notifications" && (
-              <SocialPreferences key={String(user?.id)} />
-            )}
+            {activeSection === "notifications" && <SocialPreferences key={String(user?.id)} />}
             {activeSection === "profile" && (
               <div className="settings-content-card">
                 <div className="border-b border-cl-border px-5 py-5 sm:px-6">
@@ -329,25 +313,17 @@ export default function Settings() {
                     </div>
                   </div>
                 ) : (
-                  <form
-                    onSubmit={handleProfileSubmit}
-                    className="space-y-6 p-5 sm:p-6 md:p-8"
-                  >
+                  <form onSubmit={handleProfileSubmit} className="space-y-6 p-5 sm:p-6 md:p-8">
                     <div className="rounded-[24px] border border-cl-border bg-cl-subtle p-4">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                         <img
-                          src={
-                            previewUrl ||
-                            "https://placehold.co/96x96/111827/FFFFFF?text=Avatar"
-                          }
+                          src={previewUrl || "https://placehold.co/96x96/111827/FFFFFF?text=Avatar"}
                           alt="Profile preview"
                           className="h-20 w-20 rounded-full border border-cl-accent/20 bg-cl-canvas object-cover shadow-cl-panel"
                         />
 
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-cl-ink">
-                            Profile Picture
-                          </div>
+                          <div className="text-sm font-semibold text-cl-ink">Profile Picture</div>
                           <p className="mt-1 text-xs leading-5 text-cl-muted">
                             Upload a clear image that represents your profile.
                           </p>
@@ -358,9 +334,7 @@ export default function Settings() {
                                 type="file"
                                 accept="image/*"
                                 className="hidden"
-                                onChange={(e) =>
-                                  handleFile(e.target.files?.[0] ?? null)
-                                }
+                                onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
                               />
                               <Camera className="h-4 w-4" />
                               Choose File
@@ -371,9 +345,7 @@ export default function Settings() {
                                 type="button"
                                 onClick={() => {
                                   setProfilePicFile(null);
-                                  setPreviewUrl(
-                                    user?.profilePicture || previewUrl,
-                                  );
+                                  setPreviewUrl(user?.profilePicture || previewUrl);
                                 }}
                                 className="inline-flex h-11 items-center gap-2 rounded-full border border-cl-border bg-cl-subtle px-4 text-xs font-black uppercase tracking-[0.14em] text-cl-muted hover:bg-cl-subtle hover:text-cl-ink"
                               >
@@ -482,9 +454,7 @@ export default function Settings() {
                               variant: "destructive",
                             })
                           }
-                          onChange={(tags) =>
-                            setProfileForm((s) => ({ ...s, tags }))
-                          }
+                          onChange={(tags) => setProfileForm((s) => ({ ...s, tags }))}
                           placeholder="Type a tag and press Enter"
                         />
                       </div>
@@ -534,13 +504,31 @@ export default function Settings() {
                         ) : (
                           <Save className="h-4 w-4" />
                         )}
-                        {saveAllMutation.isPending
-                          ? "Saving..."
-                          : "Update Profile"}
+                        {saveAllMutation.isPending ? "Saving..." : "Update Profile"}
                       </button>
                     </div>
                   </form>
                 )}
+                <section className="mt-7 space-y-2 border-t border-cl-border pt-5">
+                  <h2 className="text-base font-bold">Profile deletion</h2>
+                  <p className="text-sm text-cl-muted">
+                    To request deletion of your account information, contact Corner League support.
+                  </p>
+                  <div className="flex flex-wrap gap-4 text-sm">
+                    <a
+                      className="text-cl-accent underline"
+                      href={policyUrl("data-retention-and-deletion-policy")}
+                    >
+                      Data Retention and Deletion Policy
+                    </a>
+                    <a
+                      className="text-cl-accent underline"
+                      href="mailto:support@cornerleague.com?subject=Profile%20deletion%20request"
+                    >
+                      Request profile deletion
+                    </a>
+                  </div>
+                </section>
               </div>
             )}
           </section>
@@ -550,13 +538,7 @@ export default function Settings() {
   );
 }
 
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
       <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-cl-muted">

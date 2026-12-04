@@ -1,14 +1,11 @@
+import { policyUrl } from "@/legal/policies";
 import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { MessageCircle, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import PublicTopNav from "@/components/navigation/PublicTopNav";
 import SiteFooter from "@/components/SiteFooter";
 import { PageSEO } from "@/seo/usePageSEO";
-import {
-  ContactInput,
-  contactRequestId,
-  sendContact,
-} from "@/lib/supportContact";
+import { ContactInput, contactRequestId, sendContact } from "@/lib/supportContact";
 const empty: ContactInput = {
   name: "",
   email: "",
@@ -65,15 +62,11 @@ export default function ContactPage() {
       <PublicTopNav />
       <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-[.24em] text-cl-accent">
-            LET’S TALK
-          </p>
-          <h1 className="mt-4 text-4xl font-black sm:text-5xl">
-            How can we help?
-          </h1>
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-cl-accent">LET’S TALK</p>
+          <h1 className="mt-4 text-4xl font-black sm:text-5xl">How can we help?</h1>
           <p className="mt-4 max-w-xl text-lg leading-8 text-cl-muted">
-            Questions, feedback or a little help getting started. Send our team
-            a message and we’ll review your request.
+            Questions, feedback or a little help getting started. Send our team a message and we’ll
+            review your request.
           </p>
         </div>
         <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
@@ -82,17 +75,15 @@ export default function ContactPage() {
               <MessageCircle className="mb-4 h-7 w-7 text-cl-accent" />
               <h2 className="text-xl font-bold">Fans & athletes</h2>
               <p className="mt-3 leading-7 text-cl-muted">
-                Need help with your account, athlete profile or the platform?
-                Use the form. For event rules or schedule changes, contact the
-                event organizer.
+                Need help with your account, athlete profile or the platform? Use the form. For
+                event rules or schedule changes, contact the event organizer.
               </p>
             </div>
             <div className="rounded-2xl border border-cl-border p-6">
               <h2 className="text-xl font-bold">Organization support</h2>
               <p className="mt-3 leading-7 text-cl-muted">
-                Already managing an organization? Sign in to Corner League OS
-                and open Contact & Support for priority help linked to your
-                workspace.
+                Already managing an organization? Sign in to Corner League OS and open Contact &
+                Support for priority help linked to your workspace.
               </p>
               <a
                 href="https://admin.cornerleague.com/contact"
@@ -105,8 +96,8 @@ export default function ContactPage() {
               </a>
             </div>
             <p className="px-1 text-sm leading-6 text-cl-muted">
-              Please don’t include passwords or payment card details. Our team
-              can use the ticket reference to locate your request.
+              Please don’t include passwords or payment card details. Our team can use the ticket
+              reference to locate your request.
             </p>
           </aside>
           <section className="rounded-3xl border border-cl-border bg-cl-canvas p-6 sm:p-8">
@@ -115,12 +106,9 @@ export default function ContactPage() {
                 <CheckCircle2 className="h-10 w-10 text-cl-accent" />
                 <h2 className="text-2xl font-bold">Your request is received</h2>
                 <p className="text-cl-muted">
-                  It’s in our support queue. Keep this reference for any
-                  follow-up.
+                  It’s in our support queue. Keep this reference for any follow-up.
                 </p>
-                <p className="break-all rounded-xl bg-cl-subtle p-4 font-mono text-sm">
-                  {ticket}
-                </p>
+                <p className="break-all rounded-xl bg-cl-subtle p-4 font-mono text-sm">{ticket}</p>
                 <button
                   className="min-h-11 font-bold text-cl-accent"
                   onClick={() => {
@@ -130,10 +118,7 @@ export default function ContactPage() {
                 >
                   Send another request
                 </button>
-                <Link
-                  href="/"
-                  className="ml-4 inline-block min-h-11 text-cl-muted"
-                >
+                <Link href="/" className="ml-4 inline-block min-h-11 text-cl-muted">
                   Back to sports
                 </Link>
               </div>
@@ -185,11 +170,7 @@ export default function ContactPage() {
                       ["feature_request", "Feedback or feature idea"],
                       ["other", "Something else"],
                     ].map(([value, label]) => (
-                      <option
-                        className="bg-cl-canvas"
-                        key={value}
-                        value={value}
-                      >
+                      <option className="bg-cl-canvas" key={value} value={value}>
                         {label}
                       </option>
                     ))}
@@ -249,9 +230,9 @@ export default function ContactPage() {
                 </button>
                 <p className="text-xs leading-6 text-cl-muted">
                   Your details are used to handle this request.{" "}
-                  <Link href="/terms" className="underline">
-                    Terms & privacy
-                  </Link>
+                  <a href={policyUrl("privacy-policy")} className="underline">
+                    Privacy Policy
+                  </a>
                 </p>
               </form>
             )}

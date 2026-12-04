@@ -1,3 +1,4 @@
+import { policyUrl, policyVersion } from "@/legal/policies";
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/apiClient";
@@ -87,6 +88,7 @@ export function SeasonSmsContacts({
             phone: number,
             relationship,
             consent,
+            legalAcceptance: { context: "sms-opt-in", version: policyVersion, accepted: true },
           }),
         );
         if (d.seasonId !== season) throw Error("Verification scope mismatch.");
@@ -348,7 +350,7 @@ export function SeasonSmsContacts({
           </Button>
           <p className="text-sm">
             <a
-              href="/terms#team-sms"
+              href={policyUrl("sms-and-email-communications-policy")}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline"
@@ -357,7 +359,7 @@ export function SeasonSmsContacts({
             </a>
             {" · "}
             <a
-              href="/terms#sms-privacy"
+              href={policyUrl("privacy-policy", "sms-messaging-privacy")}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline"

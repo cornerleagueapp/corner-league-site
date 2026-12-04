@@ -1,0 +1,425 @@
+{
+  "version": "2026-12-15.1",
+  "effectiveDate": "2026-12-15",
+  "documents": {
+    "consumer-website-terms-of-use": {
+      "title": "Consumer Website Terms of Use",
+      "sections": [
+        {
+          "id": "scope-and-acceptance",
+          "heading": "1. Scope and acceptance",
+          "paragraphs": [
+            "These Terms of Use govern access to the Corner League consumer website at https://cornerleague.com, operated by Corner League Inc., a Delaware corporation registered to do business in California (\"Corner League,\" \"we,\" \"us\"). The website allows visitors to explore publicly available sports information, including leagues, seasons, schedules, scores, statistics, athlete profiles, news and media, and to access available account and registration features.",
+            "These Terms apply to visitors, account holders, athletes, parents, guardians and authorized content contributors using the consumer website. By affirmatively accepting these Terms, you agree to them. The terms applicable to browsing are made available on the website; where acceptance is required to form a binding agreement, we will seek that acceptance through the applicable flow.",
+            "The separate Platform Terms of Service govern Corner League OS at https://admin.cornerleague.com and organization subscriptions. Our Privacy Policy governs personal information; the Registration Terms and Copyright and DMCA Takedown Policy govern their respective subject matter. An organization's program-specific terms apply separately to its sporting activities. Nothing in these Terms overrides nonwaivable legal rights."
+          ]
+        },
+        {
+          "id": "account-eligibility-and-youth-participation",
+          "heading": "2. Account eligibility and youth participation",
+          "paragraphs": [
+            "Independent accounts are available to individuals aged 13 or older. Users under 18 must have permission from their parent or legal guardian to create and use an account; an adult with legal authority must enter into any binding commercial agreement on their behalf. Provide accurate information during signup and do not misrepresent age or bypass eligibility controls.",
+            "Children under 13 may participate in sports through records created by a parent, guardian or authorized organization personnel. These records do not establish independent child logins or automatically create public athlete profiles. Access to public information does not authorize children to create accounts or submit personal information independently. Applicable children's privacy requirements govern the use of all website features.",
+            "We may restrict accounts that do not meet eligibility requirements, verify parental authority when appropriate and take appropriate steps to address information collected contrary to our rules. Parents or guardians may contact support@cornerleague.com to report an account or privacy concern. Our Privacy Policy describes youth data handling and applicable rights."
+          ]
+        },
+        {
+          "id": "accounts-and-athlete-profiles",
+          "heading": "3. Accounts and athlete profiles",
+          "paragraphs": [
+            "Account holders must maintain accurate account details, protect their credentials and notify Corner League promptly of unauthorized access. Do not use another person's credentials or create an account in another person's identity without lawful authority.",
+            "An eligible account holder may use available athlete profile features and manage permitted profile visibility. You must have the rights and permissions necessary to upload or display any biography, images or other profile content. Do not include unnecessary private contact information or confidential information in public fields.",
+            "An athlete profile is distinct from an organization's participant and competition records. Hiding a public profile does not erase underlying account information or automatically remove separately published league records. Privacy and deletion requests are handled under section 10 and our Privacy Policy."
+          ]
+        },
+        {
+          "id": "public-sports-information-and-independent-organizations",
+          "heading": "4. Public sports information and independent organizations",
+          "paragraphs": [
+            "Organizations independently operate their sporting programs and choose whether to publish league or season information publicly or keep it within their organization. Public results may include participant names, schedules, box scores and performance statistics. Private registration and contact information is not included in public league views.",
+            "Published information may be supplied by organizations, authorized photographers or other contributors. Corner League provides the technology to host and display this material but does not independently verify every score, statistic, identity, schedule or publication decision. Information may be delayed, incomplete, amended or removed.",
+            "Corner League does not operate the organization's sporting activities, supervise athletes, select coaches or determine eligibility, team selection, program fulfillment or safety procedures. Confirm important schedules, venue changes and participation requirements directly with the organization. The website is not an emergency notification service."
+          ]
+        },
+        {
+          "id": "registrations-and-payments",
+          "heading": "5. Registrations and payments",
+          "paragraphs": [
+            "Where registration is available, the independent organization establishes its eligibility rules, prices, refund policies and participation conditions. Registrations may be free, payable in cash directly to the organization or payable by card through the organization's own account with Stripe or Square.",
+            "Corner League facilitates registration logistics and data and does not receive, hold or distribute registration funds, charge a registration transaction fee or control the independent payment providers' operations. Organizations are responsible for registration payment collection, taxes, refunds, chargebacks and related payment obligations. Corner League's own OS subscription billing is separate.",
+            "Contact the relevant organization for registration pricing, payment, cancellation, refunds or participation questions. Technical registration issues may be reported to Corner League. Organization-issued waivers and releases are created and administered by the organization; these Terms do not constitute a sports participation waiver. The Registration Terms provide further details."
+          ]
+        },
+        {
+          "id": "intellectual-property-and-public-content",
+          "heading": "6. Intellectual property and public content",
+          "paragraphs": [
+            "Corner League owns or licenses its website, software, branding, original content and other protected materials. Third-party contributors retain whatever rights they hold in their materials, subject to the rights of individuals and other owners. Access does not transfer ownership of any material.",
+            "We grant you a limited, nonexclusive, nontransferable right to access the website and view available content for lawful purposes consistent with these Terms. Publicly visible content is not necessarily free to reproduce or commercially exploit. Do not copy, republish, sell or redistribute protected material without appropriate permission, except as otherwise allowed by law. Nothing restricts fair use, public-domain materials or other lawful exceptions to copyright.",
+            "Do not imply that Corner League or an organization endorses you or your activities without authorization. Rights in third-party names, logos and other protected material remain with their respective owners."
+          ]
+        },
+        {
+          "id": "contributions-photography-and-publishing",
+          "heading": "7. Contributions, photography and publishing",
+          "paragraphs": [
+            "If you upload or publish content through available features, you retain whatever rights you hold in the content and grant Corner League a limited permission to host, reproduce, process, transmit and display it as reasonably necessary to provide the requested services, including authorized publication, protect the services and comply with legal obligations. This permission lasts as needed for those purposes and applicable retention requirements; it does not authorize the sale of personal data or training AI models on customer data.",
+            "You must own or have sufficient rights to provide the material and must obtain any required participant, parent or guardian permissions. Organizations and photographers are responsible for complying with applicable copyright, privacy and publicity rights and for ensuring they have authority to publish their content.",
+            "Publicly published information may be viewed, copied or redistributed by others outside our control. We may restrict or remove content in accordance with applicable law and these Terms, including in response to credible privacy, safety or copyright concerns.",
+            "For alleged copyright infringement, use the notice and counter-notification procedures in our Copyright and DMCA Takedown Policy. We terminate accounts of repeat infringers in appropriate circumstances. For non-copyright concerns about a photo, athlete profile or other publication, contact support@cornerleague.com."
+          ]
+        },
+        {
+          "id": "acceptable-use-and-safety",
+          "heading": "8. Acceptable use and safety",
+          "paragraphs": [
+            "Do not use the website to harass, threaten, stalk, bully or exploit another person; engage in unlawful discrimination; impersonate a person or organization; publish unauthorized private information; solicit or exploit minors; or distribute unlawful, fraudulent or infringing material.",
+            "Do not bypass access or age restrictions, obtain private records without authorization, introduce malicious code, interfere with the website, abuse reporting or registration features, or use automated tools to extract personal information, profile children or circumvent technical restrictions. Do not scrape or republish protected content contrary to applicable law or authorized use.",
+            "Do not use the platform to facilitate unlawful contact with children or other vulnerable individuals. Report suspected misuse or safety concerns to support@cornerleague.com. Contact appropriate emergency services immediately if someone is in immediate danger.",
+            "We may review reports and restrict access or content as appropriate. We do not guarantee that all submitted content or user activity is monitored or that every violation will be detected."
+          ]
+        },
+        {
+          "id": "communications-and-third-party-services",
+          "heading": "9. Communications and third-party services",
+          "paragraphs": [
+            "Account, registration and operational email communications may be sent in connection with requested services. Optional promotional messages are subject to applicable consent and unsubscribe requirements.",
+            "Optional SMS notifications require separate affirmative opt-in for the disclosed sender and purpose. Providing a telephone number, creating an account, registering for a program or accepting these Terms does not constitute SMS consent. SMS consent is not a condition of registration. Message frequency varies; carrier message and data rates may apply. Reply STOP to opt out or HELP for assistance, or contact support@cornerleague.com. Our SMS messaging terms and Privacy Policy describe the program and opt-out rights.",
+            "The website may contain links to or integrations with independent providers, including Stripe and Square for organization registration payments. Those providers may have separate terms and privacy practices. We do not control their independent services or decisions and remain responsible for our own applicable obligations."
+          ]
+        },
+        {
+          "id": "privacy-profile-visibility-and-deletion",
+          "heading": "10. Privacy, profile visibility and deletion",
+          "paragraphs": [
+            "Our Privacy Policy describes information collection, use, disclosure, analytics, security and retention. Corner League does not sell personal data or use customer data to train AI models.",
+            "Account holders can hide their public athlete profiles using available profile settings. Hiding a profile is not permanent data deletion. Individuals and authorized parents or guardians may request actual access, correction or deletion through support@cornerleague.com. We verify relevant authority and process requests in accordance with applicable law, including coordinating with an organization where it controls the relevant records.",
+            "Public league statistics and media may exist separately from an athlete profile. We assess requests involving those records in light of applicable rights, publication permissions and legal obligations. Deletion and retention of private records, associated analytics and legally required records are governed by the Privacy Policy. We do not guarantee erasure of independently held copies outside our control."
+          ]
+        },
+        {
+          "id": "availability-moderation-and-account-termination",
+          "heading": "11. Availability, moderation and account termination",
+          "paragraphs": [
+            "We may maintain, update, modify or discontinue website features, correct errors and restrict or remove content as necessary. We do not guarantee uninterrupted availability, real-time accuracy or delivery of every notification.",
+            "We may suspend or terminate access for material violations of these Terms, security threats, unlawful conduct, repeat infringement or other lawful reasons. Where reasonably practicable, we will provide notice and an opportunity to correct a violation, except where immediate action is necessary for safety, security or legal compliance. Contact support to raise concerns about a restriction or termination.",
+            "Ending an account does not eliminate accrued rights or obligations or provisions intended to survive termination, including intellectual property, lawful record retention and dispute provisions."
+          ]
+        },
+        {
+          "id": "disclaimers-and-liability",
+          "heading": "12. Disclaimers and liability",
+          "paragraphs": [
+            "To the extent permitted by applicable law, the website is provided as available without implied warranties of merchantability, fitness for a particular purpose or noninfringement. We do not warrant the accuracy of independently contributed content, the legal sufficiency of organization waivers, the performance of payment providers or the outcome of sporting activities.",
+            "To the extent permitted by applicable law, Corner League is not liable for indirect, incidental, special or consequential damages or lost profits arising from use of the consumer website. Corner League's aggregate liability arising from or relating to these Terms will not exceed the greater of $100 or the amount paid directly to Corner League by the affected user for the relevant services during the 12 months preceding the event giving rise to the claim. Registration payments made to independent organizations are not payments to Corner League.",
+            "These limitations do not apply to fraud, willful misconduct, gross negligence, or any liability that applicable law prohibits limiting, including applicable consumer remedies. Nothing in these Terms excludes express commitments or nonwaivable rights."
+          ]
+        },
+        {
+          "id": "disputes-and-changes",
+          "heading": "13. Disputes and changes",
+          "paragraphs": [
+            "Please contact support@cornerleague.com so we can attempt to resolve a disagreement informally. California law governs these Terms without regard to its conflict-of-law rules, subject to mandatory protections under applicable law. The appropriate state or federal courts serving Riverside County, California, are the agreed forum to the extent permitted by law. This does not prevent access to an available small claims court, urgent relief, another forum required by law or the exercise of nonwaivable rights.",
+            "We may revise these Terms prospectively by posting the updated Terms and effective date and providing notice of material changes where appropriate. We will obtain additional acceptance when required. Changes do not retroactively authorize otherwise prohibited use of previously collected personal information. If any provision is unenforceable, the remainder continues to apply. Failure to enforce a provision does not waive it."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "14. Contact",
+          "paragraphs": [
+            "For questions about the website, account support, content reports or privacy concerns, contact:",
+            "Corner League Inc.",
+            "17130 Van Buren Blvd, Unit 855",
+            "Riverside, CA 92504, United States",
+            "support@cornerleague.com"
+          ]
+        }
+      ]
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "id": "scope-and-responsibility",
+          "heading": "1. Scope and responsibility",
+          "paragraphs": [
+            "Corner League Inc. (“Corner League,” “we,” “us,” or “our”) operates Corner League OS at https://admin.cornerleague.com and the public sports website at https://cornerleague.com. This Privacy Policy explains how we collect, use, disclose, retain and protect personal information when you visit either website, create or manage an account, operate a sports organization, register for an activity, receive communications or use our other related services.",
+            "Corner League OS provides management software to independent sports organizations, including leagues, clubs, schools and public recreation programs. We process certain information on behalf of these organizations to provide the services they request. Organizations determine the information they require for their programs, who may access it and whether authorized content is published. They are responsible for their own privacy notices, permissions and lawful use of that information. For information we collect for our own account administration, billing, security, website analytics and support, Corner League determines the applicable purposes.",
+            "This policy does not govern independent third-party websites or the separate practices of an organization, its payment processor or another party outside our control. An applicable data processing agreement governs our processing on behalf of organizations where its terms apply."
+          ]
+        },
+        {
+          "id": "information-we-collect",
+          "heading": "2. Information we collect",
+          "paragraphs": [
+            "Depending on your role and use of our services, we collect the following categories of information. We do not require every category from every user.",
+            "Account and identity information. Names, email addresses, telephone numbers, usernames, internal account identifiers, authentication information, birth date or age eligibility information, account roles and profile details. Athlete profiles may include a biography, image and other information you choose to provide.",
+            "Organization and professional information. Organization names and contact information, administrator and staff details, job or team roles, organization identifiers, plan selections, billing contacts and communications with our team.",
+            "Participant and registration information. Information supplied by participants, parents, guardians or authorized organization personnel may include participant names, age or birth date where required, location, parent or guardian contact information, optional height and playing position, registration responses, team assignments, rosters and participation history. Some information relates to children. We do not require independent accounts for children under 13.",
+            "Sports and operational records. League, team, event and season information, schedules, drafts, box scores, individual results, performance statistics and other records entered by authorized personnel. Organizations may also submit operational documents, contracts, financial records, waiver documents and other information necessary for their use of the OS.",
+            "Commercial and payment information. Subscription selections, invoices, transaction references, amounts, payment status, refunds and billing history. Corner League subscription card payments are processed through Stripe; registration card payments are processed through the organization's own Stripe or Square account. We may receive information needed to confirm transactions, manage billing or support the integration, including payment method type or limited card details where provided by the applicable payment provider. We do not need full card numbers or card security codes for these purposes.",
+            "Communications and consent records. Support inquiries, messages and notifications, recipient contact information, communication preferences, SMS and email consent and opt-out records, delivery information and records of electronic waiver acceptance, including the accepted version, signer and timestamp.",
+            "Content and media. Photographs, videos, articles, player images, profile content, published results and files uploaded by users, organizations or authorized photographers.",
+            "Internet and electronic activity. Device and browser information, operating system and version, approximate city-level location, pages and features visited, clicks, navigation events, session identifiers, account or organization identifiers for authenticated activity, and technical logs used to operate and protect the websites. Cookies and similar technologies may identify a browser or device across visits.",
+            "Sensitive information. Account authentication credentials and private communications or other sensitive information may be processed where necessary for the requested service. Some organization records may contain information about minors or sensitive participant details. We ask organizations to limit collection to what is necessary and to avoid submitting unnecessary sensitive information. We do not use sensitive personal information to infer personal characteristics for advertising."
+          ]
+        },
+        {
+          "id": "where-information-comes-from",
+          "heading": "3. Where information comes from",
+          "paragraphs": [
+            "We receive information directly from users, parents, guardians, organization administrators, authorized personnel and content contributors; automatically from interactions with our websites and services; and from service providers and integrations such as payment confirmations and messaging delivery events. Where an organization supplies information about a participant, it must be authorized to do so. We may also receive information from someone acting on your behalf when they contact us or submit a registration."
+          ]
+        },
+        {
+          "id": "how-we-use-information",
+          "heading": "4. How we use information",
+          "paragraphs": [
+            "We use information to create and administer accounts, verify age eligibility and authorization, provide the functions requested by organizations and users, manage registration and participation, support drafts and rosters, record sports results, present and preserve waiver acceptance, and publish information when authorized.",
+            "We use information to administer trials, subscriptions, invoices, payments, referrals and customer support; communicate service and account updates; deliver requested organization communications; maintain consent and opt-out preferences; and resolve payment or service issues.",
+            "We use technical and usage information to understand website activity, diagnose errors, improve reliability and usability, prevent fraud, protect accounts, investigate misuse, maintain security and comply with legal obligations. We may produce aggregate statistics that do not identify individuals for operational reporting.",
+            "We do not sell personal information or customer data, and we do not use customer data to train AI models. We do not use personal information to conduct cross-context behavioral advertising or targeted advertising based on activity across unrelated services. We do not use personal information for purposes incompatible with those described here without taking any steps required by law."
+          ]
+        },
+        {
+          "id": "how-information-is-disclosed",
+          "heading": "5. How information is disclosed",
+          "paragraphs": [
+            "Authorized organization personnel may access information necessary to manage their own programs; access depends on their assigned role. Parents or guardians may receive information about their children where appropriate and authorized. Other authorized users may see information needed to perform the relevant service.",
+            "We use service providers to operate the websites, host and maintain data, provide analytics, process payments, send messages and support customers. These providers may receive the information necessary to perform their services. Our known providers include Stripe for subscription payments, Stripe and Square as independent organization registration payment providers, Amazon Web Services (AWS) for SMS and email delivery, and Mixpanel and Google Analytics for website and product analytics. We restrict service providers' use of information to authorized purposes as applicable and do not provide them permission to use our customer data for unrelated advertising or AI model training.",
+            "When authorized content is published, the information identified in section 6 may become publicly accessible. We may disclose information where legally required, to respond to valid legal process, investigate security or fraud incidents, protect legal rights or the safety of individuals, or comply with a valid preservation obligation. We may disclose information in a lawful business reorganization, merger or acquisition, subject to applicable confidentiality, privacy and contractual restrictions. These general disclosures do not authorize independent commercial use of SMS consent information.",
+            "An organization's independent payment and participant relationships are governed by its own practices. Contact the relevant organization directly for questions about information it controls."
+          ]
+        },
+        {
+          "id": "public-league-statistics-athlete-profiles-and-media",
+          "heading": "6. Public league statistics, athlete profiles and media",
+          "paragraphs": [
+            "Organizations can choose whether to publish a league or season publicly or keep its records internal. When a league is published, player names, box scores and performance statistics may be visible to visitors. Private contact details and private registration responses are not included in public league views. Authorized photographs, videos and other media may be published publicly. A separately created athlete profile may display the public profile details that its user chooses to provide.",
+            "Organizations and content contributors must have the rights and permissions required to publish information and images, including required permissions relating to children. Public content may be seen, indexed, copied or redistributed by third parties outside our control. If you have a concern about a photo, public result or other content, contact support@cornerleague.com with enough information to identify it. We can review the request and, where appropriate, remove or restrict access to content we control.",
+            "Hiding an athlete profile removes the profile from public view without deleting its underlying information. It does not automatically remove names or statistics from independently published league records. A request for permanent deletion or removal can be submitted separately as described in section 11."
+          ]
+        },
+        {
+          "id": "payments-and-registration",
+          "heading": "7. Payments and registration",
+          "paragraphs": [
+            "Corner League uses Stripe to process its own OS subscription payments. Organizations may connect their own Stripe or Square accounts to receive registration payments directly. Corner League does not receive or hold organization registration funds and does not charge a transaction fee on registrations. Cash registrations are managed by the organization.",
+            "For registration payments, the selected provider (Stripe or Square) and the relevant organization independently handle payment processing, refunds, disputes and recordkeeping. We use transaction information only as necessary to administer the subscription or registration integration, reconcile status, answer support questions and satisfy applicable legal requirements. Information provided to payment providers is governed by their applicable privacy notices (Stripe: https://stripe.com/privacy; Square: https://squareup.com/us/en/legal/general/privacy and the relevant buyer privacy notice linked there)."
+          ]
+        },
+        {
+          "id": "sms-messaging-privacy",
+          "heading": "8. SMS messaging privacy",
+          "paragraphs": [
+            "Corner League Inc. offers optional operational text notifications for sports seasons and events. We collect telephone numbers, the relevant sender or organization and season or program context, and records of opt-in, confirmation, delivery and opt-out to administer those messages. Notifications may include game or practice schedule changes, cancellations and venue updates. A verification code may be sent when a recipient requests it to verify their telephone number.",
+            "SMS consent is collected separately from general Terms of Service acceptance and registration. Providing a phone number alone is not consent. Receiving SMS is optional and is not a condition of purchasing a subscription or completing registration. Consent for one sender or program does not authorize an unrelated organization or marketing program to send messages.",
+            "We do not sell mobile telephone numbers or share mobile information with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent are not shared with any third parties, except providers processing necessary information on our behalf solely to deliver and administer the requested messaging service, and disclosures required by law. We use AWS to deliver messages. We do not provide opt-in lists to unrelated organizations.",
+            "Message frequency varies. Message and data rates may apply. You may stop messages by replying STOP, and obtain assistance by replying HELP or emailing support@cornerleague.com. We retain limited consent and suppression records as necessary to honor your choices and demonstrate compliance. Our messaging terms are available at https://cornerleague.com/terms#sms."
+          ]
+        },
+        {
+          "id": "cookies-analytics-and-privacy-signals",
+          "heading": "9. Cookies, analytics and privacy signals",
+          "paragraphs": [
+            "We use necessary cookies and similar technologies for authentication, security, session management and age eligibility controls. These functions help keep the websites usable and protect accounts.",
+            "We use Mixpanel to analyze product usage and Google Analytics to measure website traffic. Mixpanel may receive device type, model, operating system, browser and software version, approximate city, page and click activity, and internal account and organization identifiers for signed-in users. Guest activity may use browser or device identifiers. These identifiers can distinguish users even when their names are not included.",
+            "We do not send names, contact details, birth dates, street addresses, registration responses, message contents, waivers, payment details or child participant records to these analytics services. We disable Mixpanel and Google Analytics during age screening and for visitors known to be under 13. We do not use these tools to build advertising audiences or sell personal information.",
+            "You may manage cookies using your browser controls and any available website privacy controls. Disabling necessary cookies can interfere with account access. Third-party analytics providers can collect technical information through their tools on our websites, subject to our configuration and their applicable terms. See https://mixpanel.com/legal/privacy-policy/ and https://policies.google.com/privacy for information about those providers.",
+            "We do not change our ordinary first-party service and analytics practices in response to the legacy browser Do Not Track signal. We honor legally recognized opt-out preference signals, including Global Privacy Control, where applicable to processing covered by those rights. Our no-sale and no-cross-context-advertising commitments apply regardless of whether you send such a signal."
+          ]
+        },
+        {
+          "id": "children-and-teenagers",
+          "heading": "10. Children and teenagers",
+          "paragraphs": [
+            "Independent accounts are restricted to individuals aged 13 or older. Users under 18 must obtain permission from a parent or legal guardian. The signup process requests age information before collecting other account details. If someone identifies as under 13, independent signup is stopped. Parents, guardians or authorized organization staff can create participant records for younger children without establishing a child login or automatically creating a consumer athlete profile.",
+            "We do not knowingly collect personal information directly from children under 13 through independent accounts. If we learn that such information was collected directly from a child contrary to our eligibility rules, we will take appropriate steps to restrict access and delete the information, except to the extent a legal obligation requires a specific record to be retained or another lawful basis under applicable children's privacy law permits handling it.",
+            "Information provided by adults about children may be used to administer their sports participation. It may include names, age information, parent or guardian contacts, team and participation details, and sports statistics. Authorized league results and media may be public as explained in section 6. We require organizations to obtain appropriate permissions and keep private records restricted to authorized personnel. We do not enable third-party analytics during age screening or for visitors known to be under 13.",
+            "Parents and legal guardians may contact support@cornerleague.com to request review, correction or deletion of their child's information, raise concerns about publication, or request that further collection or use stop where applicable. We may verify parental authority before acting. We retain children's information only as reasonably necessary for the purpose for which it was collected and applicable legal requirements; the ordinary organization retention rule does not override any shorter period required by children's privacy law."
+          ]
+        },
+        {
+          "id": "retention-and-deletion",
+          "heading": "11. Retention and deletion",
+          "paragraphs": [
+            "We keep personal information only for as long as reasonably necessary for the purposes described in this policy, including while an account is active, to provide services, comply with legal obligations, resolve disputes and maintain security. Retention varies by the kind of information and the purpose served.",
+            "Organization subscription cancellation does not immediately erase stored data. We ordinarily retain inactive organization data for one year after subscription access ends, including after access is suspended for unresolved payment. It is then deleted unless a verified deletion request requires earlier action or a lawful exception applies. An authorized organization may request permanent deletion through its settings without waiting one year.",
+            "Individuals can hide their public profile without deleting the underlying account data. An individual or authorized parent may request actual personal information deletion by emailing support@cornerleague.com. We assess the request across our systems, relevant organization records and public content, verify authority, and delete or de-identify information as appropriate. Where an organization controls the information, we may route or coordinate the request with that organization. We do not erase unrelated organizations' records or unrelated portions of shared accounts.",
+            "We process deletion across affected production databases, uploaded files, published content and associated analytics, including Mixpanel and Google Analytics where corresponding information can be identified. Backup copies are isolated from routine use and removed on their applicable expiration cycle; deletion is reapplied if a backup is restored. We do not promise instantaneous erasure of every backup or records independently held by other parties.",
+            "We retain only specific records when legally required or necessary to fulfill a lawful preservation obligation. These may include subscription invoices and tax records, consent and suppression evidence, privacy-request records and records relevant to an audit or legal claim. Tax and accounting records may be kept under our seven-year archive schedule, or longer when required. Where applicable, privacy-request logs are retained for at least 24 months, and automatic renewal consent evidence for the longer of three years from consent or one year after termination. Records subject to a legal hold are preserved until the obligation ends. Access is restricted and the records are deleted when their applicable retention requirements expire.",
+            "For individual accounts, support communications and technical analytics, retention is determined by the period needed for account services, troubleshooting, security, legal obligations, and honoring preferences. We review the need for continued retention rather than retaining all personal information indefinitely."
+          ]
+        },
+        {
+          "id": "your-choices-and-privacy-rights",
+          "heading": "12. Your choices and privacy rights",
+          "paragraphs": [
+            "You may update available profile and account information, manage permitted visibility and communication preferences, and request assistance where a setting is unavailable. Organization administrators can manage their own authorized data and request organization deletion. Opt out of optional texts by replying STOP and use the applicable unsubscribe mechanism for promotional emails.",
+            "Depending on your location and applicable law, you may have rights to know or access personal information and receive a copy, correct inaccurate information, request deletion, and obtain portable information. You may also have rights to opt out of sales, sharing for cross-context behavioral advertising, targeted advertising or certain profiling, to limit qualifying uses of sensitive personal information, withdraw consent, appeal a refusal, and receive equal treatment for exercising your rights. We do not sell or share personal information for cross-context behavioral advertising, including information about people under 16.",
+            "Submit requests using support@cornerleague.com or available account settings. Identify the account or organization and the request you want us to address. We will verify your identity, and an authorized agent's or guardian's authority where appropriate, using information proportionate to the request. We may seek clarification or refuse a request when a lawful exception applies; we will explain the outcome as required by law. We will not discriminate against you for exercising applicable privacy rights. Contact the same support address to appeal an applicable refusal.",
+            "For covered California rights requests, we acknowledge receipt within 10 business days and respond substantively within 45 calendar days of receipt, with an additional 45 days when legally permitted and appropriate notice is provided. Other applicable deadlines will be honored."
+          ]
+        },
+        {
+          "id": "additional-california-privacy-disclosures",
+          "heading": "13. Additional California privacy disclosures",
+          "paragraphs": [
+            "The personal-information categories described in section 2 correspond, where applicable, to identifiers, California customer records information, age and other characteristics, commercial information, internet or network activity, general geolocation information, audio or visual information, professional or employment information, and sensitive personal information such as authentication information or private communications. The types of information actually collected depend on your interactions with us. Sections 3 through 5 identify the sources, business purposes and categories of recipients for these data.",
+            "We disclose information for specified business purposes, including service delivery, payment processing, analytics, support, security and legally required disclosures. We do not sell personal information or share it for cross-context behavioral advertising. We do not use or disclose sensitive personal information for purposes requiring an opt-out of such use beyond the requested service and legally permitted purposes. We do not offer financial incentives in exchange for personal information; our organization referral discounts reward eligible subscription referrals, not the sale or purchase of data.",
+            "Applicable California privacy rights, verification procedures and request methods are described in section 12. You may request an accessible copy of this policy or assistance exercising your rights by contacting us."
+          ]
+        },
+        {
+          "id": "security",
+          "heading": "14. Security",
+          "paragraphs": [
+            "We use reasonable administrative, technical and organizational measures designed to protect personal information, restrict access to authorized personnel and maintain the confidentiality of private records. Organizations must maintain appropriate account permissions and protect credentials. No internet transmission or storage system can guarantee absolute security. If you discover a suspected account compromise or privacy incident, notify support@cornerleague.com. We will respond to incidents and provide notifications as required by applicable law and agreements."
+          ]
+        },
+        {
+          "id": "changes-to-this-policy",
+          "heading": "15. Changes to this policy",
+          "paragraphs": [
+            "We may revise this Privacy Policy to reflect changes in our services, practices or legal obligations. We will post the updated policy and effective date and provide notice of material changes as required. We will obtain consent where required before using information for a materially different purpose. A policy update does not retroactively authorize previously prohibited use of personal information."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "16. Contact",
+          "paragraphs": [
+            "Corner League Inc.",
+            "17130 Van Buren Blvd",
+            "Unit 855",
+            "Riverside, CA 92504",
+            "United States",
+            "support@cornerleague.com"
+          ]
+        }
+      ]
+    },
+    "registration-terms": {
+      "title": "Registration Terms",
+      "sections": [
+        {
+          "id": "scope-and-relationship-between-parties",
+          "heading": "1. Scope and relationship between parties",
+          "paragraphs": [
+            "These Registration Terms govern the use of Corner League's registration features through Corner League OS (https://admin.cornerleague.com), its consumer website (https://cornerleague.com) and related registration flows. Corner League Inc. (\"Corner League,\" \"we,\" \"us\") provides software that enables independent sports organizations to administer registrations, participant information, teams, leagues, seasons and events.",
+            "The organization offering a program is referred to as the \"organization.\" A \"registrant\" is a participant or a person authorized to register a participant, including a parent or legal guardian. The organization is the provider of the sporting program and the party responsible for the registration transaction. Corner League is the technology provider, not the event organizer, seller of participation rights or recipient of registration funds.",
+            "These terms supplement our Platform Terms of Service and Privacy Policy. Organization-specific eligibility, participation, refund and waiver terms are separate from these terms and apply to the relevant program, subject to applicable law. They cannot eliminate Corner League's own mandatory legal obligations."
+          ]
+        },
+        {
+          "id": "registration-requirements-and-eligibility",
+          "heading": "2. Registration requirements and eligibility",
+          "paragraphs": [
+            "Organizations establish registration dates, capacity, eligibility criteria, participation requirements, fees and applicable program rules. Registrants must provide accurate information and review the organization's requirements before submitting a registration.",
+            "Submitting a form or making a payment does not necessarily guarantee admission, roster placement, playing time, team assignment or participation. Acceptance is determined by the organization and the registration conditions it discloses. Organizations are responsible for managing waitlists, confirmations, team assignments and changes to their programs where applicable.",
+            "Registrants must have authority to submit the information provided and to register the relevant participant. Neither a registration record nor an athlete profile establishes identity, eligibility or authorization conclusively; organizations remain responsible for appropriate verification."
+          ]
+        },
+        {
+          "id": "youth-registrations",
+          "heading": "3. Youth registrations",
+          "paragraphs": [
+            "Children under 13 may participate in organization programs but may not create independent Corner League accounts. Their participation records may be created and managed by parents, legal guardians or authorized organization personnel. An organization-created record does not automatically create a child login or an independent public athlete profile.",
+            "Independent accounts are restricted to users aged 13 or older, and users under 18 must have the required parent or guardian permission. Registration for a program does not replace applicable account eligibility or parental authorization requirements. Organizations must obtain any additional consent or authorization required for a minor's participation, including authorization from a parent or legal guardian where required.",
+            "Organizations and registrants must provide appropriate contact information and must not misrepresent a participant's age or the authority of a person acting on their behalf. Parents and legal guardians may contact the organization regarding participation and support@cornerleague.com regarding privacy or account concerns. The Privacy Policy describes youth data handling and applicable rights."
+          ]
+        },
+        {
+          "id": "registration-pricing-and-payment-options",
+          "heading": "4. Registration pricing and payment options",
+          "paragraphs": [
+            "Organizations determine their registration prices, payment options and payment deadlines. Depending on the organization's configuration, registration may be offered through one or more of these methods:",
+            "(a) Free registration. No registration payment is required for the designated free registration.",
+            "(b) Cash registration. The organization collects and manages cash directly, independently of Corner League. Any arrangements for collection, receipts, confirmation or refunds are the organization's responsibility.",
+            "(c) Card registration. Payment is processed by Stripe or Square through the organization's own account with its selected provider, integrated with Corner League's software for convenient registration and record management.",
+            "The organization must clearly disclose the registration price, any mandatory charges, applicable taxes and relevant payment and refund conditions. Displayed pricing must comply with applicable price transparency laws, including requirements to include mandatory charges in advertised prices where applicable.",
+            "Corner League does not charge a participant registration transaction fee, receive registration proceeds, hold registration money, distribute proceeds to organizations or administer registration payouts. An organization's own payment processor or financial institution may impose charges under its separate agreement. These are not Corner League registration transaction fees."
+          ]
+        },
+        {
+          "id": "independent-card-payment-processing",
+          "heading": "5. Independent card payment processing",
+          "paragraphs": [
+            "Each organization offering card registrations selects Stripe or Square and establishes and manages its own account under a separate agreement with that provider. The organization's payment account is distinct from Corner League's own Stripe account used to collect Corner League OS subscription payments. No registration funds flow through Corner League's subscription account.",
+            "Corner League facilitates the technical integration and registration records. The selected payment provider and relevant financial institutions independently process transactions. Corner League does not control their payment processing operations. The organization is responsible for its payment account configuration, merchant obligations, eligibility to accept payments, payment reconciliation, chargebacks, refunds, taxes and payout arrangements.",
+            "Registrants authorize the applicable payment to the identified organization through the payment flow. Payment processing remains subject to applicable processor and financial institution terms. The selected provider may independently accept, decline, delay, reverse or otherwise restrict transactions under its applicable rules.",
+            "Corner League does not guarantee payment authorization, settlement or payout timing. The platform may record transaction references, amounts and payment status to facilitate registration. A displayed payment status is not a substitute for the organization's or payment processor's settlement records. A suspected discrepancy should be raised promptly with the organization; technical issues may be reported to Corner League."
+          ]
+        },
+        {
+          "id": "refunds-cancellations-and-payment-disputes",
+          "heading": "6. Refunds, cancellations and payment disputes",
+          "paragraphs": [
+            "The organization's disclosed refund and cancellation rules govern registration payments, subject to applicable law. Corner League's subscription refund policy does not apply to registration fees paid to an organization.",
+            "Requests concerning withdrawals, refunds, credits, duplicate charges, canceled or postponed programs, cash payments, chargebacks or other registration payment disputes should be directed to the organization identified in the registration process. For unauthorized card charges or unresolved disputes, registrants may also contact their card issuer or payment provider. Nothing restricts lawful dispute or refund rights.",
+            "Because Corner League does not receive or control registration funds, it cannot independently issue a registration refund, reverse a payment, release a payout or resolve a merchant's payment dispute. We may assist with technical record discrepancies or direct a registrant to relevant contact information, but that assistance does not make Corner League the merchant or guarantor of payment.",
+            "Organizations remain responsible for processing any refunds or other remedies owed to registrants even if their Corner League subscription is canceled or suspended."
+          ]
+        },
+        {
+          "id": "program-operations-cancellations-and-safety",
+          "heading": "7. Program operations, cancellations and safety",
+          "paragraphs": [
+            "Organizations independently operate their programs and determine schedules, locations, coaches, rosters, rules, eligibility, equipment requirements and supervision. They are responsible for applicable safety procedures, qualifications, insurance, required permissions and communications concerning changes or cancellations.",
+            "Corner League provides tools to support these activities, including registration, draft rooms, roster management, scheduling, scoring and notifications. Corner League does not conduct sporting activities on behalf of an organization, supervise participants, select coaches or guarantee any organization's performance.",
+            "Registrants should confirm program details, participation requirements and schedule changes directly with the organization where needed. Sports participation may involve physical risks; these terms are not a sports participation waiver and do not replace the organization's own participation documents. Nothing in these terms excludes Corner League's own liability or duties to the extent they cannot lawfully be excluded."
+          ]
+        },
+        {
+          "id": "organization-waivers-and-electronic-acceptance",
+          "heading": "8. Organization waivers and electronic acceptance",
+          "paragraphs": [
+            "Organizations create, select and issue their own waivers, releases, participation agreements and related consent forms. Corner League does not supply or approve the legal text of such documents, determine who must sign them or guarantee their enforceability. The organization is responsible for their content, validity, administration and any legally required signatures or consent.",
+            "The platform provides technical tools to present organization documents and record electronic acceptance, including the version accepted, signer information and time where applicable. A registrant must review the document and sign only if legally authorized. Where a parent or guardian signature is required, the organization must obtain it from the proper person.",
+            "Electronic signatures and records may be used where permitted by law. Applicable requirements for electronic consent, access to records, paper copies and withdrawal of consent must be respected. A person who needs a copy, an alternative signing method or assistance should contact the issuing organization. Corner League may assist with technical access to the applicable record.",
+            "Acceptance of these Registration Terms does not constitute acceptance of an organization's separate waiver. Neither an organization waiver nor these terms automatically releases Corner League from its own obligations or liability that cannot lawfully be waived."
+          ]
+        },
+        {
+          "id": "registration-data-and-public-information",
+          "heading": "9. Registration data and public information",
+          "paragraphs": [
+            "Registration information is used to administer the relevant program, as described in the Privacy Policy. Authorized organizations may receive the information necessary to manage registration, eligibility, rosters, communications and related operations. Private contact and registration information is not included in public league views.",
+            "Organizations choose whether to publish their leagues or seasons publicly. Public league results may include participant names, box scores and performance statistics. Authorized media contributors may publish photographs or other media where permitted, subject to applicable rights and permissions. An independent athlete profile, where eligible, is separate from an organization-created participant record.",
+            "Organizations must obtain applicable rights and permissions before publishing participant information or media. Hiding an athlete profile does not automatically remove separately published league records. For privacy, youth safety or removal concerns, contact the organization or support@cornerleague.com as appropriate.",
+            "Corner League does not sell personal data or use customer data to train AI models. Requests for access, correction or deletion are handled under the Privacy Policy and applicable legal requirements."
+          ]
+        },
+        {
+          "id": "registration-communications",
+          "heading": "10. Registration communications",
+          "paragraphs": [
+            "Organizations may use Corner League's communications tools to provide relevant registration and program information. Optional SMS notifications require separate affirmative consent for the disclosed sender and purpose; providing a phone number, signing a waiver or registering for a program is not sufficient consent to receive optional SMS.",
+            "Choosing not to receive optional SMS does not prevent registration. Recipients may withdraw SMS consent by replying STOP and may reply HELP or contact support@cornerleague.com for assistance. Message frequency varies and carrier message or data rates may apply. Applicable SMS messaging terms, privacy provisions and opt-out requirements govern the communications.",
+            "Organizations must use the communications tools lawfully and respect recipients' preferences. Important schedule or program information should be confirmed directly with the organization when necessary; electronic delivery is not guaranteed."
+          ]
+        },
+        {
+          "id": "registration-integrity-and-technical-issues",
+          "heading": "11. Registration integrity and technical issues",
+          "paragraphs": [
+            "Do not use the registration feature to submit false information, impersonate another person, register a participant without authority, submit unauthorized payment information, bypass eligibility or payment requirements, or engage in fraudulent or unlawful conduct.",
+            "Corner League may restrict or suspend misuse of its services in accordance with the Platform Terms of Service and applicable law. The organization remains responsible for its registration decisions, including correcting records, communicating cancellations and fulfilling applicable payment or program obligations.",
+            "If a form fails, a registration appears incomplete or a payment status is inconsistent, contact the organization or Corner League support as appropriate before attempting another payment. Corner League will address technical matters within its control, without assuming the organization's separate obligations."
+          ]
+        },
+        {
+          "id": "applicable-rights-and-contact",
+          "heading": "12. Applicable rights and contact",
+          "paragraphs": [
+            "These terms may be updated prospectively as required to reflect changes in the service or applicable law. Nothing in these terms limits mandatory consumer, privacy, payment dispute or other nonwaivable rights. The Platform Terms of Service govern platform matters not addressed here, subject to applicable law.",
+            "For program eligibility, schedules, fees, refunds, waivers or participation concerns, contact the organization responsible for the program. For platform, registration-system or privacy assistance, contact:",
+            "Corner League Inc.",
+            "17130 Van Buren Blvd, Unit 855",
+            "Riverside, CA 92504, United States",
+            "support@cornerleague.com"
+          ]
+        }
+      ]
+    }
+  }
+}
