@@ -85,13 +85,22 @@ export async function admissionData<T>(
     cache: "no-store",
   });
   const json = await res.json().catch(() => null);
-  if (!res.ok)
-    throw new Error(
-      typeof json?.message === "string"
-        ? json.message
-        : "Tickets could not load. Please try again.",
-    );
+  if (!res.ok) throw admissionRequestError(res.status, json);
   return unwrapSportData(json) as T;
+}
+export function admissionRequestError(status: number, body: unknown) {
+  const payload = body as { message?: unknown; requestId?: unknown } | null;
+  const message = payload?.message;
+  const details = typeof message === "string"
+    ? message
+    : Array.isArray(message)
+      ? message.filter((item): item is string => typeof item === "string").join(" ")
+      : "";
+  const requestId = payload?.requestId;
+  const reference = typeof requestId === "string" && /^[a-z0-9-]{1,80}$/i.test(requestId)
+    ? ` Reference ${requestId}.`
+    : "";
+  return new Error(details ? details + reference : `Ticket request failed (HTTP ${status}). Please try again.${reference}`);
 }
 export function admissionAvailability(t: AdmissionType, now = Date.now()) {
   if (t.priceCents > 0 && !t.paidCheckoutReady)

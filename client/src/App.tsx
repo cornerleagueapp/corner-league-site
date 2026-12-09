@@ -38,7 +38,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { AnalyticsEvents } from "@/lib/analytics-events";
 
 import { initAnalytics, persistUtmParams, trackEvent } from "@/lib/analytics";
-import { Redirect, Switch, Route, useLocation } from "wouter";
+import { Redirect, Switch, Route, useLocation, useSearch } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -133,19 +133,20 @@ function ProtectedRoute({
 }) {
   const { isAuthenticated, isLoading } = useAuth();
   const [location, navigate] = useLocation();
+  const search = useSearch();
 
   useEffect(() => {
     if (isLoading) return;
 
     if (!isAuthenticated) {
-      const next = encodeURIComponent(location);
+      const next = encodeURIComponent(search ? location + "?" + search : location);
       const t = setTimeout(
         () => navigate(`/auth?next=${next}`, { replace: true }),
         150,
       );
       return () => clearTimeout(t);
     }
-  }, [isAuthenticated, isLoading, location, navigate]);
+  }, [isAuthenticated, isLoading, location, navigate, search]);
 
   if (isLoading) return null;
   return isAuthenticated ? <Comp /> : null;
@@ -526,7 +527,7 @@ function Router() {
       <Route path="/admissions/:key">
         {(p) => (
           <AppShell>
-            <AdmissionPage eventKey={decodeURIComponent(p.key)} />
+            <AdmissionPage key={p.key} eventKey={decodeURIComponent(p.key)} />
           </AppShell>
         )}
       </Route>

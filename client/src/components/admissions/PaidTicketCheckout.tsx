@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "wouter";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ConcessionDialogContent } from "@/features/concessions/ConcessionDialog";
 import { EmbeddedPayment } from "@/features/concessions/EmbeddedPayment";
@@ -138,7 +139,7 @@ export function PaidTicketCheckout({
               Unpaid checkouts can be cancelled below. If sales close during
               payment, a successful charge will be reconciled and refunded.
             </p>
-            {initial.clientSecret && !q.isError && (
+            {initial.clientSecret && !q.isLoadingError && (
               <EmbeddedPayment
                 clientSecret={initial.clientSecret}
                 publishableKey={initial.publishableKey}
@@ -161,9 +162,9 @@ export function PaidTicketCheckout({
               Your QR passes are in My tickets. Contact the organizer for
               cancellation or refund requests.
             </p>
-            <a className="cc-button" href="/tickets">
+            <Link className="cc-button" href="/tickets" onClick={onClose}>
               Open my tickets
-            </a>
+            </Link>
           </>
         )}
         {order.refundReason && <p>{order.refundReason}</p>}

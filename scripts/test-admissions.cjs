@@ -38,6 +38,11 @@ const data = compile("client/src/lib/admissions.ts", {
   "./apiClient": api,
   "./sportRegistration": { unwrapSportData: (x) => x.data ?? x },
 });
+assert.equal(
+  data.admissionRequestError(400, { message: ["Choose a payment method.", "Confirm the quantity."], requestId: "request-123" }).message,
+  "Choose a payment method. Confirm the quantity. Reference request-123.",
+);
+assert.match(data.admissionRequestError(502, null).message, /HTTP 502/);
 const now = Date.now(),
   ticketType = {
     id: "type",
