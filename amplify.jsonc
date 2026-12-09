@@ -1,4 +1,5 @@
 {
+  "name": "consumer-qa",
   "deploy": {
     "install": "npm ci --no-audit --no-fund",
     "build": "node scripts/build-amplify.mjs",
