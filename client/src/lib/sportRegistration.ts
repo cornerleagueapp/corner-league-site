@@ -1,3 +1,4 @@
+import type { ParticipantLegalAcceptance } from "@/legal/policies";
 import { apiFetch, apiRequest } from "./apiClient";
 export const racingSportKeys = [
   "motocross",
@@ -31,10 +32,7 @@ export function isAthleteSport(key: string): boolean {
 export const sportEquipmentLabels: Record<string, string> = {
   golf: "Golf equipment or accessibility needs (optional)",
   ...Object.fromEntries(
-    teamSportKeys.map((key) => [
-      key,
-      "Equipment or accessibility needs (optional)",
-    ]),
+    teamSportKeys.map((key) => [key, "Equipment or accessibility needs (optional)"]),
   ),
   "track-running": "Footwear or accessibility needs (optional)",
   marathon: "Footwear or accessibility needs (optional)",
@@ -158,15 +156,12 @@ export type RacingRegistration = {
   };
 };
 export function unwrapSportData<T>(json: unknown): T {
-  if (!json || typeof json !== "object")
-    throw new Error("Invalid registration response.");
+  if (!json || typeof json !== "object") throw new Error("Invalid registration response.");
   const value = json as { data?: T; status?: boolean };
   if (value.status === false) throw new Error("Registration request failed.");
   // A successful envelope with data:null means there is no athlete profile.
   // Do not turn the envelope itself into an athlete object.
-  return (
-    Object.prototype.hasOwnProperty.call(value, "data") ? value.data : json
-  ) as T;
+  return (Object.prototype.hasOwnProperty.call(value, "data") ? value.data : json) as T;
 }
 const pendingPublicReads = new Map<string, Promise<unknown>>();
 let publicRetryAt = 0;
@@ -202,9 +197,7 @@ async function readPublicSportData<T>(path: string): Promise<T> {
         ? Number(header)
         : Math.ceil((Date.parse(header) - Date.now()) / 1000);
       publicRetryAt =
-        Date.now() +
-        Math.max(1, Math.min(Number.isFinite(seconds) ? seconds : 60, 3600)) *
-          1000;
+        Date.now() + Math.max(1, Math.min(Number.isFinite(seconds) ? seconds : 60, 3600)) * 1000;
     }
     const error = new Error(
       response.status === 429
@@ -224,32 +217,20 @@ export async function mySportAthletes(): Promise<SportAthlete[]> {
   );
   if (
     !Array.isArray(profiles) ||
-    profiles.some(
-      (p) => !isAthleteSport(p.sportKey) || typeof p.id !== "string",
-    )
+    profiles.some((p) => !isAthleteSport(p.sportKey) || typeof p.id !== "string")
   )
     throw new Error("Invalid athlete profile response.");
   return profiles;
 }
-export async function getSportConfig(
-  eventId: string,
-  sportKey: string,
-): Promise<SportConfig> {
+export async function getSportConfig(eventId: string, sportKey: string): Promise<SportConfig> {
   const config = await publicSportData<SportConfig>(
     `/sport-registration/events/${encodeURIComponent(eventId)}`,
   );
-  if (
-    config.eventId !== eventId ||
-    config.sportKey !== sportKey ||
-    !Array.isArray(config.classes)
-  )
+  if (config.eventId !== eventId || config.sportKey !== sportKey || !Array.isArray(config.classes))
     throw new Error("Registration does not match this event and sport.");
   return config;
 }
-export function estimateSportTotal(
-  classes: RacingClass[],
-  entries: SportEntry[],
-): number {
+export function estimateSportTotal(classes: RacingClass[], entries: SportEntry[]): number {
   return entries.reduce((sum, e) => {
     const row = classes.find((c) => c.id === e.classId);
     if (!row || !e.dates.length || e.dates.some((d) => !row.dates.includes(d)))
@@ -267,6 +248,7 @@ export async function submitSportRegistration(
     contactPhone: string;
     termsAccepted: boolean;
     termsVersion: number;
+    legalAcceptance: ParticipantLegalAcceptance;
     entries: SportEntry[];
   },
 ): Promise<RacingRegistration> {
@@ -279,9 +261,7 @@ export async function submitSportRegistration(
     ),
   );
 }
-export async function saveSportAthlete(
-  input: AthleteInput,
-): Promise<SportAthlete> {
+export async function saveSportAthlete(input: AthleteInput): Promise<SportAthlete> {
   return unwrapSportData<SportAthlete>(
     await apiRequest("POST", "/sport-registration/profiles/me", input, {
       refreshOn401: true,
@@ -294,22 +274,17 @@ export async function sandboxSportData<T>(
   method = "GET",
   body?: unknown,
 ): Promise<T> {
-  const response = await apiFetch(
-    `/sandbox/organizations/${encodeURIComponent(id)}/request`,
-    {
-      method: "POST",
-      noRefresh: true,
-      cache: "no-store",
-      body: { path, method, body },
-    },
-  );
+  const response = await apiFetch(`/sandbox/organizations/${encodeURIComponent(id)}/request`, {
+    method: "POST",
+    noRefresh: true,
+    cache: "no-store",
+    body: { path, method, body },
+  });
   const json = await response.json();
   if (!response.ok) throw new Error(json.message ?? "Sandbox request failed.");
   return unwrapSportData<T>(json);
 }
-export function registrationReturnPath(
-  path: string | null,
-): string | undefined {
+export function registrationReturnPath(path: string | null): string | undefined {
   if (
     path &&
     /^\/season-waiver-records\?season=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}&(?:signature=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|document=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}&share=[0-9a-f]{64})$/i.test(

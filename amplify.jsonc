@@ -1,0 +1,9 @@
+{
+  "name": "consumer-qa",
+  "deploy": {
+    "install": "npm ci --no-audit --no-fund",
+    "build": "node scripts/build-amplify.mjs",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html"
+}

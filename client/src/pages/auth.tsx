@@ -1,3 +1,5 @@
+import { LegalConsent } from "@/legal/LegalConsent";
+import { policyUrl, policyVersion } from "@/legal/policies";
 import {
   consumerAuthDestination,
   ORGANIZATION_SIGNUP_URL,
@@ -15,11 +17,7 @@ import SignupMarketingCheckbox, {
 import { saveSignupMarketing } from "@/lib/marketingPreferences";
 import { PageSEO } from "@/seo/usePageSEO";
 import { useAuth } from "@/hooks/useAuth";
-import {
-  apiRequest,
-  apiFetch,
-  scheduleProactiveRefresh,
-} from "@/lib/apiClient";
+import { apiRequest, apiFetch, scheduleProactiveRefresh } from "@/lib/apiClient";
 import { setTokens, setUsername, saveUser } from "@/lib/token";
 import { User } from "@/types/user";
 import { FaApple, FaGoogle, FaEnvelope, FaArrowLeft } from "react-icons/fa";
@@ -56,9 +54,7 @@ const authChipClass = (active: boolean, tone: "cyan" | "orange" = "cyan") =>
 
 export default function AuthPage() {
   const [, setLocation] = useLocation();
-  const [authMethod, setAuthMethod] = useState<
-    "welcome" | "email" | "apple" | "google"
-  >("welcome");
+  const [authMethod, setAuthMethod] = useState<"welcome" | "email" | "apple" | "google">("welcome");
   const [isLogin, setIsLogin] = useState(
     () =>
       typeof window === "undefined" ||
@@ -67,16 +63,11 @@ export default function AuthPage() {
   const [organizerSignup, setOrganizerSignup] = useState(
     () =>
       typeof window !== "undefined" &&
-      new URLSearchParams(window.location.search).get("intent") ===
-        "organization",
+      new URLSearchParams(window.location.search).get("intent") === "organization",
   );
   function finishAuthentication() {
-    const target = consumerAuthDestination(
-      window.location.search,
-      organizerSignup,
-    );
-    if (target.startsWith(ORGANIZATION_SIGNUP_URL))
-      window.location.assign(target);
+    const target = consumerAuthDestination(window.location.search, organizerSignup);
+    if (target.startsWith(ORGANIZATION_SIGNUP_URL)) window.location.assign(target);
     else setLocation(target, { replace: true });
   }
   const { toast } = useToast();
@@ -84,6 +75,11 @@ export default function AuthPage() {
 
   const marketingConfig = useMarketingConfig();
   const [marketingChecked, setMarketingChecked] = useState(false);
+  const [age, setAge] = useState("");
+  const [guardianPermission, setGuardianPermission] = useState(false);
+  const [ageCleared, setAgeCleared] = useState(false);
+  const eligible = age === "18+" || (age === "13-17" && guardianPermission);
+  const [legalChecked, setLegalChecked] = useState(false);
   const [loginData, setLoginData] = useState({ identifier: "", password: "" });
   const [registerData, setRegisterData] = useState({
     firstName: "",
@@ -110,8 +106,7 @@ export default function AuthPage() {
     if (!res.ok) {
       const j = await res.json().catch(() => ({}));
       const msg =
-        j?.error?.message?.replace(/_/g, " ").toLowerCase() ||
-        "Failed to send reset email";
+        j?.error?.message?.replace(/_/g, " ").toLowerCase() || "Failed to send reset email";
       throw new Error(msg);
     }
   }
@@ -136,11 +131,7 @@ export default function AuthPage() {
           };
 
       // Your API issues JWTs here
-      const json = await apiRequest<LoginResponse>(
-        "POST",
-        "/auth/sign-in",
-        payload,
-      );
+      const json = await apiRequest<LoginResponse>("POST", "/auth/sign-in", payload);
       const data = json.data ?? json;
       const accessToken = data?.accessToken;
       const refreshToken = data?.refreshToken;
@@ -165,8 +156,7 @@ export default function AuthPage() {
     onError: (err: any) => {
       toast({
         title: "Sign-in failed",
-        description:
-          err?.message || "Please check your credentials and try again.",
+        description: err?.message || "Please check your credentials and try again.",
         variant: "destructive",
       });
     },
@@ -194,26 +184,14 @@ export default function AuthPage() {
     "MMA",
     "Boxing",
   ];
-  const PROFILE_TAGS = [
-    "Player",
-    "Coach",
-    "Fan",
-    "Organizer",
-    "Referee",
-    "Parent",
-  ];
+  const PROFILE_TAGS = ["Player", "Coach", "Fan", "Organizer", "Referee", "Parent"];
   const [selectedSports, setSelectedSports] = useState<string[]>([]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sportsError, setSportsError] = useState("");
   const [tagsError, setTagsError] = useState("");
 
-  const toggleFromList = (
-    setList: Dispatch<SetStateAction<string[]>>,
-    v: string,
-  ) =>
-    setList((prev) =>
-      prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v],
-    );
+  const toggleFromList = (setList: Dispatch<SetStateAction<string[]>>, v: string) =>
+    setList((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]));
   const toggleSport = (s: string) => {
     setSportsError("");
     toggleFromList(setSelectedSports, s);
@@ -229,15 +207,12 @@ export default function AuthPage() {
     const username = registerData.username.trim().toLowerCase();
     if (!username) return (setUsernameError("Username is required"), false);
     if (!usernameRegex.test(username))
-      return (
-        setUsernameError("Only letters, numbers, and underscores are allowed."),
-        false
-      );
+      return (setUsernameError("Only letters, numbers, and underscores are allowed."), false);
     try {
-      const res = await apiFetch(
-        `/users/check-username/${encodeURIComponent(username)}`,
-        { method: "GET", skipAuth: true },
-      );
+      const res = await apiFetch(`/users/check-username/${encodeURIComponent(username)}`, {
+        method: "GET",
+        skipAuth: true,
+      });
       const json = await res.json();
       const taken = !!json?.exists;
       setUsernameError(taken ? "Username is already taken" : "");
@@ -251,13 +226,12 @@ export default function AuthPage() {
   const checkEmailAvailability = async () => {
     const email = registerData.email.trim();
     if (!email) return (setEmailError("Email is required"), false);
-    if (!emailRegex.test(email))
-      return (setEmailError("Invalid email format."), false);
+    if (!emailRegex.test(email)) return (setEmailError("Invalid email format."), false);
     try {
-      const res = await apiFetch(
-        `/users/check-email/${encodeURIComponent(email)}`,
-        { method: "GET", skipAuth: true },
-      );
+      const res = await apiFetch(`/users/check-email/${encodeURIComponent(email)}`, {
+        method: "GET",
+        skipAuth: true,
+      });
       const json = await res.json();
       const taken = !!json?.exists;
       setEmailError(taken ? "Email is already in use" : "");
@@ -292,7 +266,9 @@ export default function AuthPage() {
       !usernameError &&
       !emailError &&
       !passwordError
-    ) && passwordsMatch;
+    ) &&
+    passwordsMatch &&
+    legalChecked;
 
   const registerMutation = useMutation<
     AuthSuccess & { marketingNotice?: string | null },
@@ -300,12 +276,16 @@ export default function AuthPage() {
     Omit<typeof registerData, "confirmPassword">
   >({
     mutationFn: async (form) => {
+      if (!legalChecked || !ageCleared || !eligible)
+        throw new Error("Accept the Terms of Use and acknowledge the Privacy Policy.");
       const payload = {
         email: form.email.trim(),
         password: form.password,
         firstName: form.firstName.trim(),
         lastName: form.lastName.trim(),
         username: form.username.trim().toLowerCase(),
+        legalAcceptance: { context: "consumer-signup", version: policyVersion, accepted: true },
+        eligibility: { ageBand: age, guardianPermission: age === "13-17" && guardianPermission },
         tags: { profile: selectedTags.map((t) => t.trim()).filter(Boolean) },
         sportInterests: selectedSports.map((s) => s.trim()).filter(Boolean),
       };
@@ -313,20 +293,15 @@ export default function AuthPage() {
       const session = await signupThenSignIn(
         () => apiRequest("POST", "/auth/sign-up", payload),
         async () => {
-          const loginJson = await apiRequest<LoginResponse>(
-            "POST",
-            "/auth/sign-in",
-            {
-              email: form.email.trim(),
-              password: form.password,
-            },
-          );
+          const loginJson = await apiRequest<LoginResponse>("POST", "/auth/sign-in", {
+            email: form.email.trim(),
+            password: form.password,
+          });
           const data = loginJson.data ?? loginJson;
           const accessToken = data?.accessToken;
           const refreshToken = data?.refreshToken;
           const user = data?.user;
-          if (!accessToken || !user)
-            throw new Error("Invalid login response after sign-up");
+          if (!accessToken || !user) throw new Error("Invalid login response after sign-up");
           return { accessToken, refreshToken, user } as AuthSuccess;
         },
       );
@@ -346,9 +321,7 @@ export default function AuthPage() {
 
       toast({
         title: "Welcome to Corner League!",
-        description:
-          marketingNotice ||
-          `Account created for ${user.firstName ?? user.username}!`,
+        description: marketingNotice || `Account created for ${user.firstName ?? user.username}!`,
       });
       finishAuthentication();
     },
@@ -471,8 +444,8 @@ export default function AuthPage() {
               </h1>
 
               <p className="mx-auto mt-4 max-w-xs text-sm leading-7 text-cl-muted">
-                Sign in to follow racers, claim profiles, manage clubs, and
-                access the Corner League racing platform.
+                Sign in to follow racers, claim profiles, manage clubs, and access the Corner League
+                racing platform.
               </p>
             </div>
 
@@ -514,7 +487,13 @@ export default function AuthPage() {
 
             {/* Terms */}
             <p className="mt-6 px-4 text-center text-xs leading-6 text-cl-muted">
-              By continuing, you agree to our Terms and Privacy Policy.
+              <a className="underline" href={policyUrl("consumer-website-terms-of-use")}>
+                Terms of Use
+              </a>
+              {" · "}
+              <a className="underline" href={policyUrl("privacy-policy")}>
+                Privacy Policy
+              </a>
             </p>
           </>
         ) : authMethod === "email" ? (
@@ -558,15 +537,8 @@ export default function AuthPage() {
               {!isLogin && (
                 <p className="mt-3 text-xs leading-6 text-cl-muted">
                   This login works for{" "}
-                  <span className="font-semibold text-cl-muted">
-                    Olympic AI
-                  </span>{" "}
-                  and the
-                  <span className="font-semibold text-cl-muted">
-                    {" "}
-                    Corner League Mobile App
-                  </span>
-                  .
+                  <span className="font-semibold text-cl-muted">Olympic AI</span> and the
+                  <span className="font-semibold text-cl-muted"> Corner League Mobile App</span>.
                 </p>
               )}
             </div>
@@ -582,8 +554,8 @@ export default function AuthPage() {
                 <span>
                   <strong>Create an organization after signup</strong>
                   <br />
-                  Continue to your free organizer workspace after creating your
-                  Corner League account. No card required.
+                  Continue to your free organizer workspace after creating your Corner League
+                  account. No card required.
                 </span>
               </label>
             ) : (
@@ -600,7 +572,13 @@ export default function AuthPage() {
             <div className="mb-8 grid grid-cols-2 overflow-hidden rounded-full border border-cl-border bg-cl-subtle p-1">
               <button
                 type="button"
-                onClick={() => setIsLogin(true)}
+                onClick={() => {
+                  setIsLogin(true);
+                  setAgeCleared(false);
+                  setAge("");
+                  setGuardianPermission(false);
+                  setLegalChecked(false);
+                }}
                 className={`rounded-full px-4 py-3 text-xs font-black uppercase tracking-[0.16em] transition ${
                   isLogin
                     ? "bg-cl-accent text-cl-contrast shadow-cl-panel"
@@ -646,9 +624,7 @@ export default function AuthPage() {
                     type="password"
                     minLength={6}
                     value={loginData.password}
-                    onChange={(e) =>
-                      setLoginData({ ...loginData, password: e.target.value })
-                    }
+                    onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
                     className={authInputClass}
                     placeholder="Password"
                     required
@@ -685,9 +661,7 @@ export default function AuthPage() {
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         <button
                           type="button"
-                          disabled={
-                            sendingReset || !emailRegex.test(forgotEmail)
-                          }
+                          disabled={sendingReset || !emailRegex.test(forgotEmail)}
                           onClick={async () => {
                             try {
                               setSendingReset(true);
@@ -724,12 +698,60 @@ export default function AuthPage() {
                       </div>
 
                       <p className="mt-3 text-xs leading-6 text-cl-muted">
-                        We’ll send a secure link from Firebase to reset your
-                        password.
+                        We’ll send a secure link from Firebase to reset your password.
                       </p>
                     </div>
                   )}
                 </form>
+              ) : !ageCleared ? (
+                <section className="space-y-4">
+                  <label className="block">
+                    <span className="font-semibold">What is your age range?</span>
+                    <select
+                      value={age}
+                      className={authInputClass}
+                      onChange={(event) => {
+                        setAge(event.target.value);
+                        setGuardianPermission(false);
+                      }}
+                    >
+                      <option value="">Select an age range</option>
+                      <option value="under-13">Under 13</option>
+                      <option value="13-17">13–17</option>
+                      <option value="18+">18 or older</option>
+                    </select>
+                  </label>
+                  {age === "under-13" && (
+                    <p role="status">
+                      A parent or legal guardian can help you participate through your organization.
+                      Independent accounts are available from age 13.
+                    </p>
+                  )}
+                  {age === "13-17" && (
+                    <label className="flex gap-3">
+                      <input
+                        type="checkbox"
+                        checked={guardianPermission}
+                        onChange={(event) => setGuardianPermission(event.target.checked)}
+                      />
+                      I have permission from my parent or legal guardian.
+                    </label>
+                  )}
+                  <a
+                    href={policyUrl("youth-privacy-and-account-protection-policy")}
+                    className="block text-cl-accent underline"
+                  >
+                    Youth Privacy and Account Protection Policy
+                  </a>
+                  <button
+                    type="button"
+                    disabled={!eligible}
+                    onClick={() => setAgeCleared(true)}
+                    className={authPrimaryButtonClass}
+                  >
+                    Continue
+                  </button>
+                </section>
               ) : (
                 <form onSubmit={handleRegister} className="space-y-5">
                   <div className={authInputClass}>
@@ -761,11 +783,7 @@ export default function AuthPage() {
                     />
                   </div>
 
-                  {usernameError && (
-                    <p className="mb-1 text-xs text-cl-danger">
-                      {usernameError}
-                    </p>
-                  )}
+                  {usernameError && <p className="mb-1 text-xs text-cl-danger">{usernameError}</p>}
                   <input
                     type="text"
                     value={registerData.username}
@@ -777,17 +795,13 @@ export default function AuthPage() {
                     }
                     onBlur={checkUsernameAvailability}
                     className={`${authInputClass} ${
-                      usernameError
-                        ? "border-red-400/50 focus:border-red-400/60"
-                        : ""
+                      usernameError ? "border-red-400/50 focus:border-red-400/60" : ""
                     }`}
                     placeholder="Choose a username"
                     required
                   />
 
-                  {emailError && (
-                    <p className="mb-1 text-xs text-cl-danger">{emailError}</p>
-                  )}
+                  {emailError && <p className="mb-1 text-xs text-cl-danger">{emailError}</p>}
                   <input
                     type="email"
                     value={registerData.email}
@@ -799,9 +813,7 @@ export default function AuthPage() {
                     }
                     onBlur={checkEmailAvailability}
                     className={`${authInputClass} ${
-                      emailError
-                        ? "border-red-400/50 focus:border-red-400/60"
-                        : ""
+                      emailError ? "border-red-400/50 focus:border-red-400/60" : ""
                     }`}
                     placeholder="Enter your email"
                     required
@@ -821,21 +833,14 @@ export default function AuthPage() {
                             key={s}
                             aria-pressed={selected}
                             onClick={() => toggleSport(s)}
-                            className={authChipClass(
-                              selectedSports.includes(s),
-                              "cyan",
-                            )}
+                            className={authChipClass(selectedSports.includes(s), "cyan")}
                           >
                             {s}
                           </button>
                         );
                       })}
                     </div>
-                    {sportsError && (
-                      <p className="mb-1 text-xs text-cl-danger">
-                        {sportsError}
-                      </p>
-                    )}
+                    {sportsError && <p className="mb-1 text-xs text-cl-danger">{sportsError}</p>}
                   </div>
 
                   {/* TAGS (optional, up to 2) */}
@@ -846,37 +851,25 @@ export default function AuthPage() {
                     <div className="flex flex-wrap gap-2">
                       {PROFILE_TAGS.map((t) => {
                         const selected = selectedTags.includes(t);
-                        const capReached =
-                          !selected && selectedTags.length >= 2;
+                        const capReached = !selected && selectedTags.length >= 2;
                         return (
                           <button
                             type="button"
                             key={t}
                             aria-pressed={selected}
                             onClick={() => !capReached && toggleTag(t)}
-                            className={authChipClass(
-                              selectedTags.includes(t),
-                              "orange",
-                            )}
+                            className={authChipClass(selectedTags.includes(t), "orange")}
                           >
                             {t}
                           </button>
                         );
                       })}
                     </div>
-                    <p className="mt-2 text-xs text-cl-muted">
-                      {selectedTags.length}/2 selected
-                    </p>
-                    {tagsError && (
-                      <p className="mb-1 text-xs text-cl-danger">{tagsError}</p>
-                    )}
+                    <p className="mt-2 text-xs text-cl-muted">{selectedTags.length}/2 selected</p>
+                    {tagsError && <p className="mb-1 text-xs text-cl-danger">{tagsError}</p>}
                   </div>
 
-                  {passwordError && (
-                    <p className="mb-1 text-xs text-cl-danger">
-                      {passwordError}
-                    </p>
-                  )}
+                  {passwordError && <p className="mb-1 text-xs text-cl-danger">{passwordError}</p>}
                   <input
                     type="password"
                     value={registerData.password}
@@ -894,12 +887,9 @@ export default function AuthPage() {
                     required
                   />
 
-                  {!passwordsMatch &&
-                    registerData.confirmPassword.length > 0 && (
-                      <p className="text-cl-danger text-xs mb-1">
-                        Passwords do not match.
-                      </p>
-                    )}
+                  {!passwordsMatch && registerData.confirmPassword.length > 0 && (
+                    <p className="text-cl-danger text-xs mb-1">Passwords do not match.</p>
+                  )}
                   <input
                     type="password"
                     value={registerData.confirmPassword}
@@ -918,6 +908,12 @@ export default function AuthPage() {
                     required
                   />
 
+                  <LegalConsent
+                    checked={legalChecked}
+                    onChange={setLegalChecked}
+                    disabled={registerMutation.isPending}
+                  />
+
                   {marketingConfig.data?.enabled && (
                     <SignupMarketingCheckbox
                       checked={marketingChecked}
@@ -932,18 +928,10 @@ export default function AuthPage() {
                     disabled={!canSubmit || registerMutation.isPending}
                     className={authPrimaryButtonClass}
                   >
-                    {registerMutation.isPending
-                      ? "Creating Account..."
-                      : "Create Account"}
+                    {registerMutation.isPending ? "Creating Account..." : "Create Account"}
                   </button>
                 </form>
               )}
-
-              {/* Terms */}
-              <p className="text-center text-xs text-cl-muted mt-8">
-                By {isLogin ? "signing in" : "creating an account"}, you agree
-                to our Terms and Privacy Policy.
-              </p>
             </div>
           </>
         ) : null}

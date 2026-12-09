@@ -1,3 +1,5 @@
+import { LegalConsent } from "@/legal/LegalConsent";
+import { participantLegalAcceptance, policyUrl } from "@/legal/policies";
 import { useSandbox } from "@/pages/organizations/SandboxContext";
 import {
   sandboxSportData,
@@ -18,8 +20,7 @@ import {
   submitSportRegistration,
   sportLabels,
 } from "@/lib/sportRegistration";
-const inputClass =
-  "mt-2 w-full rounded-xl border border-cl-border bg-cl-surface p-3 text-cl-ink";
+const inputClass = "mt-2 w-full rounded-xl border border-cl-border bg-cl-surface p-3 text-cl-ink";
 export default function SportEventRegistration({
   eventId,
   sportKey,
@@ -49,21 +50,13 @@ function RegistrationContent({
 }) {
   const sandbox = useSandbox();
   const returnTo = organizationId
-    ? registrationReturnPath(
-        `/sports/${sportKey}/organizations/${organizationId}?event=${eventId}`,
-      )
+    ? registrationReturnPath(`/sports/${sportKey}/organizations/${organizationId}?event=${eventId}`)
     : undefined;
   const profileEditor = `/create-racer-profile?athletes=1&sport=${sportKey}${returnTo ? `&next=${encodeURIComponent(returnTo)}` : ""}`;
   const auth = useAuth(),
     cache = useQueryClient();
   const config = useQuery({
-    queryKey: [
-      "sport-registration",
-      eventId,
-      sportKey,
-      sandbox?.id,
-      sandbox?.account,
-    ],
+    queryKey: ["sport-registration", eventId, sportKey, sandbox?.id, sandbox?.account],
     queryFn: () =>
       sandbox
         ? sandboxSportData<Awaited<ReturnType<typeof getSportConfig>>>(
@@ -90,6 +83,7 @@ function RegistrationContent({
     [email, setEmail] = useState(""),
     [phone, setPhone] = useState(""),
     [accepted, setAccepted] = useState(false),
+    [legalChecked, setLegalChecked] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [result, setResult] = useState<RacingRegistration>();
@@ -109,19 +103,14 @@ function RegistrationContent({
     setResult(undefined);
     setBusy(false);
     setAccepted(false);
+    setLegalChecked(false);
     setEmail("");
     setPhone("");
     request.current = undefined;
   }, [auth.user?.id]);
   const [rosterPage, setRosterPage] = useState(1);
   const roster = useQuery({
-    queryKey: [
-      "sport-roster",
-      eventId,
-      sandbox?.id,
-      sandbox?.account,
-      rosterPage,
-    ],
+    queryKey: ["sport-roster", eventId, sandbox?.id, sandbox?.account, rosterPage],
     queryFn: () => {
       type Roster = {
         items: {
@@ -133,9 +122,7 @@ function RegistrationContent({
         total: number;
       };
       const path = `/sport-registration/events/${eventId}/roster?page=${rosterPage}&limit=20`;
-      return sandbox
-        ? sandboxSportData<Roster>(sandbox.id, path)
-        : publicSportData<Roster>(path);
+      return sandbox ? sandboxSportData<Roster>(sandbox.id, path) : publicSportData<Roster>(path);
     },
     enabled: !!data?.settings?.publicRoster,
     staleTime: 30_000,
@@ -144,22 +131,17 @@ function RegistrationContent({
     setBusy(true);
     setError("");
     try {
-      await sandboxSportData(
-        sandbox!.id,
-        "/sport-registration/profiles/me",
-        "POST",
-        {
-          sportKey,
-          name: testName,
-          nickname: "",
-          dateOfBirth: testBirth,
-          skillLevel: testSkill,
-          bio: "Private test athlete",
-          location: "",
-          competitorNumber: "",
-          equipmentDescription: testEquipment,
-        },
-      );
+      await sandboxSportData(sandbox!.id, "/sport-registration/profiles/me", "POST", {
+        sportKey,
+        name: testName,
+        nickname: "",
+        dateOfBirth: testBirth,
+        skillLevel: testSkill,
+        bio: "Private test athlete",
+        location: "",
+        competitorNumber: "",
+        equipmentDescription: testEquipment,
+      });
       await profiles.refetch();
     } catch (e) {
       setError((e as Error).message);
@@ -176,8 +158,7 @@ function RegistrationContent({
             ...rows,
             {
               classId: id,
-              dates:
-                data?.classes.find((c) => c.id === id)?.dates.slice(0, 1) ?? [],
+              dates: data?.classes.find((c) => c.id === id)?.dates.slice(0, 1) ?? [],
             },
           ],
     );
@@ -204,7 +185,7 @@ function RegistrationContent({
   }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!profile || !data?.settings || !entries.length) return;
+    if (!profile || !data?.settings || !entries.length || !accepted || !legalChecked) return;
     const account = auth.user?.id;
     setBusy(true);
     setError("");
@@ -217,6 +198,7 @@ function RegistrationContent({
         contactPhone: phone,
         termsAccepted: accepted,
         termsVersion: data.settings.version,
+        legalAcceptance: participantLegalAcceptance,
         entries,
       };
       const signature = JSON.stringify(body);
@@ -316,31 +298,20 @@ function RegistrationContent({
       ) : config.isError ? (
         <div role="alert" className="mt-3">
           <p>Registration information is unavailable.</p>
-          <button
-            onClick={() => void config.refetch()}
-            className="mt-3 underline"
-          >
+          <button onClick={() => void config.refetch()} className="mt-3 underline">
             Try again
           </button>
         </div>
       ) : !data?.settings ? (
-        <p className="mt-3 text-cl-muted">
-          Registration has not been published yet.
-        </p>
+        <p className="mt-3 text-cl-muted">Registration has not been published yet.</p>
       ) : (
         <>
           <p className="mt-3 text-cl-muted">
-            {data.open
-              ? "Registration is open."
-              : "Registration is currently closed."}{" "}
-            Paid entries await payment collected by the organizer. No online
-            charge is made here.
+            {data.open ? "Registration is open." : "Registration is currently closed."} Paid entries
+            await payment collected by the organizer. No online charge is made here.
           </p>
           {result ? (
-            <div
-              role="status"
-              className="mt-5 rounded-xl border border-cl-accent/30 p-4"
-            >
+            <div role="status" className="mt-5 rounded-xl border border-cl-accent/30 p-4">
               <h3 className="font-bold">
                 {result.status === "confirmed"
                   ? "Registration confirmed"
@@ -369,11 +340,7 @@ function RegistrationContent({
               <>
                 {!auth.isAuthenticated ? (
                   <Link
-                    href={
-                      returnTo
-                        ? `/auth?next=${encodeURIComponent(returnTo)}`
-                        : "/auth"
-                    }
+                    href={returnTo ? `/auth?next=${encodeURIComponent(returnTo)}` : "/auth"}
                     className="mt-5 inline-flex rounded-full bg-cl-accent px-5 py-3 font-bold text-cl-contrast"
                   >
                     Sign in to register
@@ -383,18 +350,13 @@ function RegistrationContent({
                 ) : profiles.isError ? (
                   <p role="alert">
                     Unable to load your athlete profiles.{" "}
-                    <button
-                      onClick={() => void profiles.refetch()}
-                      className="underline"
-                    >
+                    <button onClick={() => void profiles.refetch()} className="underline">
                       Try again
                     </button>
                   </p>
                 ) : !profile ? (
                   sandbox ? (
-                    <p className="mt-4">
-                      Save a private test athlete above to try registration.
-                    </p>
+                    <p className="mt-4">Save a private test athlete above to try registration.</p>
                   ) : (
                     <Link
                       href={profileEditor}
@@ -406,26 +368,18 @@ function RegistrationContent({
                 ) : (
                   <form onSubmit={submit} className="mt-5 space-y-5">
                     <p>
-                      Registering <strong>{profile.name}</strong> ·{" "}
-                      {profile.skillLevel}.{" "}
+                      Registering <strong>{profile.name}</strong> · {profile.skillLevel}.{" "}
                       {!sandbox && (
-                        <Link
-                          href={profileEditor}
-                          className="text-cl-accent underline"
-                        >
+                        <Link href={profileEditor} className="text-cl-accent underline">
                           Edit profile
                         </Link>
                       )}
                     </p>
                     {data.classes.map((c) => {
                       const selected = entries.find((e) => e.classId === c.id);
-                      const full =
-                        c.capacity !== null && c.reservedCount >= c.capacity;
+                      const full = c.capacity !== null && c.reservedCount >= c.capacity;
                       return (
-                        <fieldset
-                          key={c.id}
-                          className="rounded-xl border border-cl-border p-4"
-                        >
+                        <fieldset key={c.id} className="rounded-xl border border-cl-border p-4">
                           <legend className="font-bold">
                             {c.name}
                             {c.distanceMeters ? ` · ${c.distanceMeters}m` : ""}
@@ -438,18 +392,15 @@ function RegistrationContent({
                               onChange={() => toggleClass(c.id)}
                             />
                             <span>
-                              {(c.priceCents / 100).toFixed(2)}{" "}
-                              {data.settings?.currency}{" "}
+                              {(c.priceCents / 100).toFixed(2)} {data.settings?.currency}{" "}
                               {c.pricePerDay ? "per day" : "per class"}
                               {full ? " · Full" : ""}
                             </span>
                           </label>
-                          <p className="text-sm text-cl-muted">
-                            {c.description}
-                          </p>
+                          <p className="text-sm text-cl-muted">{c.description}</p>
                           <p className="mt-2 text-sm text-cl-muted">
-                            Skills: {c.skillLevels.join(", ")} · Age{" "}
-                            {c.minimumAge ?? "any"}–{c.maximumAge ?? "any"}
+                            Skills: {c.skillLevels.join(", ")} · Age {c.minimumAge ?? "any"}–
+                            {c.maximumAge ?? "any"}
                             {c.capacity !== null
                               ? ` · ${Math.max(0, c.capacity - c.reservedCount)} places remain`
                               : ""}
@@ -457,10 +408,7 @@ function RegistrationContent({
                           {selected && (
                             <div className="mt-3 flex flex-wrap gap-4">
                               {c.dates.map((d) => (
-                                <label
-                                  key={d}
-                                  className="flex min-h-11 items-center gap-2"
-                                >
+                                <label key={d} className="flex min-h-11 items-center gap-2">
                                   <input
                                     type="checkbox"
                                     checked={selected.dates.includes(d)}
@@ -499,8 +447,7 @@ function RegistrationContent({
                       />
                     </label>
                     <p className="font-bold">
-                      Estimated total: {(total / 100).toFixed(2)}{" "}
-                      {data.settings.currency}
+                      Estimated total: {(total / 100).toFixed(2)} {data.settings.currency}
                     </p>
                     <div className="max-h-60 overflow-y-auto whitespace-pre-wrap rounded-xl border border-cl-border p-4 text-sm text-cl-muted">
                       {data.settings.termsText}
@@ -513,8 +460,20 @@ function RegistrationContent({
                         disabled={busy}
                         onChange={(e) => setAccepted(e.target.checked)}
                       />
-                      I accept these registration terms.
+                      I accept the organizer’s registration terms.
                     </label>
+                    <LegalConsent
+                      registration
+                      checked={legalChecked}
+                      onChange={setLegalChecked}
+                      disabled={busy}
+                    />
+                    <a
+                      href={policyUrl("youth-privacy-and-account-protection-policy")}
+                      className="block text-sm text-cl-accent underline"
+                    >
+                      Youth Privacy and Account Protection Policy
+                    </a>
                     {!!error && (
                       <p role="alert" className="text-orange-300">
                         {error}
@@ -524,6 +483,7 @@ function RegistrationContent({
                       disabled={
                         busy ||
                         !accepted ||
+                        !legalChecked ||
                         !entries.length ||
                         (total > 0 && !data.settings.allowCash)
                       }
@@ -544,9 +504,7 @@ function RegistrationContent({
       )}
       {data?.settings?.publicRoster && (
         <div className="mt-8 border-t border-cl-border pt-5">
-          <h3 className="font-bold">
-            Confirmed athletes · {roster.data?.total ?? "…"}
-          </h3>
+          <h3 className="font-bold">Confirmed athletes · {roster.data?.total ?? "…"}</h3>
           {roster.isError ? (
             <p role="alert">Roster unavailable.</p>
           ) : (

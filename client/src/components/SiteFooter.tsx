@@ -1,3 +1,4 @@
+import { policyUrl } from "@/legal/policies";
 import NewsletterForm from "./marketing/NewsletterForm";
 import { Link } from "wouter";
 import { ORGANIZATION_SIGNUP_URL } from "@/lib/organizationSignup";
@@ -64,9 +65,36 @@ export default function SiteFooter() {
       </div>
       <div className="mx-auto mt-9 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-cl-border pt-6 text-xs text-cl-muted">
         <p>© {new Date().getFullYear()} Corner League. All rights reserved.</p>
-        <Link href="/terms" className="hover:text-cl-ink">
-          Terms & privacy
-        </Link>
+        <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+          {[
+            ["Consumer Website Terms of Use", policyUrl("consumer-website-terms-of-use")],
+            ["Privacy Policy", policyUrl("privacy-policy")],
+            ["Acceptable Use Policy", policyUrl("acceptable-use-policy")],
+            ["Copyright and DMCA Policy", policyUrl("copyright-and-dmca-policy")],
+            [
+              "Youth Privacy and Account Protection Policy",
+              policyUrl("youth-privacy-and-account-protection-policy"),
+            ],
+            [
+              "Report Content",
+              policyUrl("acceptable-use-policy", "reporting-abuse-and-unauthorized-content"),
+            ],
+            [
+              "Intimate Image Removal Request",
+              policyUrl("acceptable-use-policy", "nonconsensual-intimate-image-removal-requests"),
+            ],
+          ].map(([label, href]) => (
+            <a key={label} href={href} className="hover:text-cl-ink hover:underline">
+              {label}
+            </a>
+          ))}
+          <a href={policyUrl("sms-and-email-communications-policy")} className="hover:text-cl-ink">
+            Team SMS terms
+          </a>
+          <a href={policyUrl("privacy-policy", "sms-messaging-privacy")} className="hover:text-cl-ink">
+            SMS privacy policy
+          </a>
+        </nav>
       </div>
     </footer>
   );

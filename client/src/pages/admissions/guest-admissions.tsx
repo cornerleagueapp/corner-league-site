@@ -12,6 +12,7 @@ import { unwrapSportData } from "@/lib/sportRegistration";
 import {
   admissionAvailability,
   admissionKey,
+  admissionRequestError,
   admissionRequestId,
   isAdmissionBookable,
   type AdmissionEvent,
@@ -29,11 +30,9 @@ async function request(path: string, body?: unknown) {
     skipAuth: true,
   });
   if (!response.ok) {
-    const error = await response.json().catch(() => null);
-    throw new Error(
-      typeof error?.message === "string"
-        ? error.message
-        : "Tickets could not load. Please try again.",
+    throw admissionRequestError(
+      response.status,
+      await response.json().catch(() => null),
     );
   }
   return response;

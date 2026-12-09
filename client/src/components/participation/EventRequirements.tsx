@@ -1,3 +1,4 @@
+import { policyUrl } from "@/legal/policies";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
@@ -47,10 +48,8 @@ type Copy = {
     };
   };
 };
-const input =
-  "mt-2 block min-h-11 w-full rounded-xl border border-cl-border bg-cl-surface p-3";
-const button =
-  "min-h-11 rounded-xl border border-cl-border px-4 py-2 disabled:opacity-50";
+const input = "mt-2 block min-h-11 w-full rounded-xl border border-cl-border bg-cl-surface p-3";
+const button = "min-h-11 rounded-xl border border-cl-border px-4 py-2 disabled:opacity-50";
 const download = (body: Blob, name: string) => {
   const url = URL.createObjectURL(body),
     a = document.createElement("a");
@@ -117,12 +116,9 @@ function Requirements({
         organizationId?: string;
         profiles: Profile[];
       }>(
-        await apiRequest(
-          "GET",
-          `/participation/events/${eventId}/me`,
-          undefined,
-          { refreshOn401: true },
-        ),
+        await apiRequest("GET", `/participation/events/${eventId}/me`, undefined, {
+          refreshOn401: true,
+        }),
       );
       if (v.eventId !== eventId || (org && v.organizationId !== org))
         throw new Error("Participant requirements do not match this event.");
@@ -184,10 +180,8 @@ function Requirements({
   }
   async function submit() {
     await perform(async () => {
-      if (reading)
-        throw new Error("Wait for the selected document to finish loading.");
-      if (!profile || !policy.data)
-        throw new Error("Choose your participant profile.");
+      if (reading) throw new Error("Wait for the selected document to finish loading.");
+      if (!profile || !policy.data) throw new Error("Choose your participant profile.");
       if (!accepted || !authority || !signerName.trim())
         throw new Error("Add your name and accept both attestations.");
       const payload = {
@@ -205,8 +199,7 @@ function Requirements({
         ...(attachment ? { attachment } : {}),
       };
       const body = JSON.stringify(payload);
-      if (retry.current?.body !== body)
-        retry.current = { body, requestId: crypto.randomUUID() };
+      if (retry.current?.body !== body) retry.current = { body, requestId: crypto.randomUUID() };
       await apiRequest(
         "POST",
         `/participation/events/${eventId}/submissions`,
@@ -241,16 +234,13 @@ function Requirements({
       for (const byte of bytes) binary += String.fromCharCode(byte);
       if (!alive.current || ticket !== serial.current) return;
       setAttachment({
-        name:
-          value.name.replace(/[^A-Za-z0-9_. -]/g, "_").slice(0, 120) ||
-          "document",
+        name: value.name.replace(/[^A-Za-z0-9_. -]/g, "_").slice(0, 120) || "document",
         mime: value.type,
         base64: btoa(binary),
       });
       setError("");
     } catch {
-      if (alive.current && ticket === serial.current)
-        setError("Could not read this file.");
+      if (alive.current && ticket === serial.current) setError("Could not read this file.");
     } finally {
       if (alive.current && ticket === serial.current) setReading(false);
     }
@@ -259,12 +249,9 @@ function Requirements({
     void perform(async () => {
       if (!status) return;
       const value = unwrapSportData<Copy>(
-        await apiRequest(
-          "GET",
-          `/participation/submissions/${status.id}`,
-          undefined,
-          { refreshOn401: true },
-        ),
+        await apiRequest("GET", `/participation/submissions/${status.id}`, undefined, {
+          refreshOn401: true,
+        }),
       );
       if (alive.current) setCopy(value);
     });
@@ -272,19 +259,13 @@ function Requirements({
     void perform(async () => {
       if (!status) return;
       const file = unwrapSportData<Attachment>(
-        await apiRequest(
-          "GET",
-          `/participation/submissions/${status.id}/document`,
-          undefined,
-          { refreshOn401: true },
-        ),
+        await apiRequest("GET", `/participation/submissions/${status.id}/document`, undefined, {
+          refreshOn401: true,
+        }),
       );
       if (!alive.current) return;
       const bytes = Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0));
-      download(
-        new Blob([bytes], { type: "application/octet-stream" }),
-        file.name,
-      );
+      download(new Blob([bytes], { type: "application/octet-stream" }), file.name);
     });
   const calendar = () =>
     void perform(async () => {
@@ -292,10 +273,7 @@ function Requirements({
         `/participation/events/${eventId}/calendar`,
       );
       if (alive.current)
-        download(
-          new Blob([v.calendar], { type: "text/calendar;charset=utf-8" }),
-          v.filename,
-        );
+        download(new Blob([v.calendar], { type: "text/calendar;charset=utf-8" }), v.filename);
     });
   return (
     <section
@@ -304,11 +282,7 @@ function Requirements({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-black">Event requirements</h2>
-        <button
-          className={button}
-          disabled={busy}
-          onClick={() => void calendar()}
-        >
+        <button className={button} disabled={busy} onClick={() => void calendar()}>
           Download calendar
         </button>
       </div>
@@ -318,26 +292,21 @@ function Requirements({
       ) : policy.isError ? (
         <>
           <p role="alert">
-            Requirements are temporarily unavailable. Registration may require
-            clearance.
+            Requirements are temporarily unavailable. Registration may require clearance.
           </p>
           <button className={button} onClick={() => void policy.refetch()}>
             Retry
           </button>
         </>
       ) : !policy.data ? (
-        <p className="text-cl-muted">
-          No additional participation forms are currently required.
-        </p>
+        <p className="text-cl-muted">No additional participation forms are currently required.</p>
       ) : (
         <>
           <p className="text-cl-muted">
             Complete these requirements before registering.{" "}
-            {policy.data.manualReview
-              ? "The organizer must review your submission."
-              : ""}{" "}
-            Supporting documents and guardian signatures always require review.
-            Clearance does not confirm registration or payment.
+            {policy.data.manualReview ? "The organizer must review your submission." : ""}{" "}
+            Supporting documents and guardian signatures always require review. Clearance does not
+            confirm registration or payment.
           </p>
           <div
             className="max-h-80 overflow-y-auto whitespace-pre-wrap rounded-xl border border-cl-border p-4"
@@ -363,8 +332,7 @@ function Requirements({
             </>
           ) : !me.data?.length ? (
             <p>
-              Create or claim your participant profile for{" "}
-              {sportKey.replace(/-/g, " ")} first.{" "}
+              Create or claim your participant profile for {sportKey.replace(/-/g, " ")} first.{" "}
               <Link
                 className="text-cl-accent underline"
                 href={
@@ -406,18 +374,10 @@ function Requirements({
                   </p>
                   {status.reviewReason && <p>{status.reviewReason}</p>}
                   <div className="flex flex-wrap gap-2">
-                    <button
-                      className={button}
-                      disabled={busy}
-                      onClick={viewCopy}
-                    >
+                    <button className={button} disabled={busy} onClick={viewCopy}>
                       View submitted copy
                     </button>
-                    <button
-                      className={button}
-                      disabled={busy}
-                      onClick={() => void me.refetch()}
-                    >
+                    <button className={button} disabled={busy} onClick={() => void me.refetch()}>
                       Refresh status
                     </button>
                   </div>
@@ -463,10 +423,7 @@ function Requirements({
                           }
                         >
                           <option value="">Choose an answer</option>
-                          {(q.kind === "choice"
-                            ? q.options
-                            : ["yes", "no"]
-                          ).map((v) => (
+                          {(q.kind === "choice" ? q.options : ["yes", "no"]).map((v) => (
                             <option key={v} value={v}>
                               {v}
                             </option>
@@ -489,8 +446,7 @@ function Requirements({
                         onChange={(e) => void file(e.target.files?.[0])}
                       />
                       <span className="text-sm text-cl-muted">
-                        Private PDF, PNG or JPEG, maximum 1 MiB.{" "}
-                        {attachment?.name}
+                        Private PDF, PNG or JPEG, maximum 1 MiB. {attachment?.name}
                       </span>
                     </label>
                   )}
@@ -518,13 +474,18 @@ function Requirements({
                     </select>
                   </label>
                   <p className="text-sm text-cl-muted">
-                    A parent or legal guardian must sign when the participant is
-                    under {policy.data.guardianUnderAge} on the event start date
-                    {policy.data.guardianUnderAge === 0
-                      ? " (age requirement disabled)"
-                      : ""}
-                    .
+                    A parent or legal guardian must sign when the participant is under{" "}
+                    {policy.data.guardianUnderAge} on the event start date
+                    {policy.data.guardianUnderAge === 0 ? " (age requirement disabled)" : ""}.
                   </p>
+                  {(role === "guardian" || policy.data.guardianUnderAge > 0) && (
+                    <a
+                      className="text-sm text-cl-accent underline"
+                      href={policyUrl("youth-privacy-and-account-protection-policy")}
+                    >
+                      Youth Privacy and Account Protection Policy
+                    </a>
+                  )}
                   <label className="flex min-h-11 items-center gap-3">
                     <input
                       type="checkbox"
@@ -543,8 +504,8 @@ function Requirements({
                       checked={authority}
                       onChange={(e) => setAuthority(e.target.checked)}
                     />
-                    I confirm that I am the participant or their parent/legal
-                    guardian and have authority to sign.
+                    I confirm that I am the participant or their parent/legal guardian and have
+                    authority to sign.
                   </label>
                   <button
                     className={button}
@@ -562,36 +523,22 @@ function Requirements({
                 </form>
               )}
               {copy && (
-                <details
-                  open
-                  className="space-y-3 rounded-xl border border-cl-border p-4"
-                >
-                  <summary className="min-h-11 cursor-pointer font-bold">
-                    Submitted copy
-                  </summary>
+                <details open className="space-y-3 rounded-xl border border-cl-border p-4">
+                  <summary className="min-h-11 cursor-pointer font-bold">Submitted copy</summary>
                   <p>
-                    Accepted{" "}
-                    {new Date(copy.evidence.acceptedAt).toLocaleString()} ·{" "}
-                    {copy.evidence.submission.signerName} ·{" "}
-                    {copy.evidence.submission.signerRole}
+                    Accepted {new Date(copy.evidence.acceptedAt).toLocaleString()} ·{" "}
+                    {copy.evidence.submission.signerName} · {copy.evidence.submission.signerRole}
                   </p>
-                  <p className="whitespace-pre-wrap">
-                    {copy.evidence.policy.waiverText}
-                  </p>
+                  <p className="whitespace-pre-wrap">{copy.evidence.policy.waiverText}</p>
                   {copy.evidence.policy.questions.map((q) => (
                     <p key={q.id}>
                       {q.label}:{" "}
-                      {copy.evidence.submission.answers.find(
-                        (a) => a.questionId === q.id,
-                      )?.value || "No answer"}
+                      {copy.evidence.submission.answers.find((a) => a.questionId === q.id)?.value ||
+                        "No answer"}
                     </p>
                   ))}
                   {copy.evidence.submission.attachment && (
-                    <button
-                      className={button}
-                      disabled={busy}
-                      onClick={getDocument}
-                    >
+                    <button className={button} disabled={busy} onClick={getDocument}>
                       Download my attachment
                     </button>
                   )}

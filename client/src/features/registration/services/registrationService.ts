@@ -1,3 +1,4 @@
+import type { ParticipantLegalAcceptance } from "@/legal/policies";
 import { growthAttribution } from "@/lib/growthAnalytics";
 import { apiFetch } from "@/lib/apiClient";
 
@@ -21,12 +22,9 @@ async function parseResponse<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => null);
 
   if (!response.ok) {
-    const message =
-      body?.message ?? body?.error ?? response.statusText ?? "Request failed.";
+    const message = body?.message ?? body?.error ?? response.statusText ?? "Request failed.";
 
-    throw new Error(
-      Array.isArray(message) ? message.join(", ") : String(message),
-    );
+    throw new Error(Array.isArray(message) ? message.join(", ") : String(message));
   }
 
   return (body?.data ?? body) as T;
@@ -66,30 +64,20 @@ export async function getRegistrationEvents(params?: {
   return parseResponse<PaginatedResponse<RegistrationEvent>>(response);
 }
 
-export async function getRegistrationEventBySlug(
-  eventSlug: string,
-): Promise<RegistrationEvent> {
-  const response = await apiFetch(
-    `/registration/events/${encodeURIComponent(eventSlug)}`,
-    {
-      skipAuth: true,
-      noRefresh: true,
-    },
-  );
+export async function getRegistrationEventBySlug(eventSlug: string): Promise<RegistrationEvent> {
+  const response = await apiFetch(`/registration/events/${encodeURIComponent(eventSlug)}`, {
+    skipAuth: true,
+    noRefresh: true,
+  });
 
   return parseResponse<RegistrationEvent>(response);
 }
 
-export async function getRegistrationClasses(
-  eventSlug: string,
-): Promise<RegistrationEventClass[]> {
-  const response = await apiFetch(
-    `/registration/events/${encodeURIComponent(eventSlug)}/classes`,
-    {
-      skipAuth: true,
-      noRefresh: true,
-    },
-  );
+export async function getRegistrationClasses(eventSlug: string): Promise<RegistrationEventClass[]> {
+  const response = await apiFetch(`/registration/events/${encodeURIComponent(eventSlug)}/classes`, {
+    skipAuth: true,
+    noRefresh: true,
+  });
 
   return parseResponse<RegistrationEventClass[]>(response);
 }
@@ -170,9 +158,7 @@ export async function getRegistrationProgress(eventSlug: string) {
 
 export async function getRecentRegistrations(eventSlug: string, limit = 5) {
   const response = await apiFetch(
-    `/registration/events/${encodeURIComponent(
-      eventSlug,
-    )}/recent?limit=${limit}`,
+    `/registration/events/${encodeURIComponent(eventSlug)}/recent?limit=${limit}`,
     {
       skipAuth: true,
       noRefresh: true,
@@ -203,6 +189,7 @@ export async function getRecentRegistrations(eventSlug: string, limit = 5) {
 }
 
 export type CreateRaceRegistrationInput = {
+  legalAcceptance: ParticipantLegalAcceptance;
   clientRequestId: string;
 
   racerId: string;
@@ -484,12 +471,8 @@ export async function getMyRegistrations(params?: {
   return parseResponse<MyRegistrationsResponse>(response);
 }
 
-export async function getMyRegistration(
-  registrationId: string,
-): Promise<RegistrationAccountItem> {
-  const response = await apiFetch(
-    `/registration/my/${encodeURIComponent(registrationId)}`,
-  );
+export async function getMyRegistration(registrationId: string): Promise<RegistrationAccountItem> {
+  const response = await apiFetch(`/registration/my/${encodeURIComponent(registrationId)}`);
 
   return parseResponse<RegistrationAccountItem>(response);
 }
@@ -523,9 +506,7 @@ export async function createStripeCheckout(
   },
 ): Promise<StripeCheckoutResponse> {
   const response = await apiFetch(
-    `/registration/payments/${encodeURIComponent(
-      registrationId,
-    )}/stripe-checkout`,
+    `/registration/payments/${encodeURIComponent(registrationId)}/stripe-checkout`,
     {
       method: "POST",
 

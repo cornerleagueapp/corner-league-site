@@ -1,6 +1,6 @@
+import { policyUrl } from "@/legal/policies";
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "wouter";
 import { apiRequest } from "@/lib/apiClient";
 import { publicSportData } from "@/lib/sportRegistration";
 export default function NewsletterForm({
@@ -107,12 +107,20 @@ export default function NewsletterForm({
           />
           <span>{config.data.consentText}</span>
         </label>
-        <Link
-          href="/terms"
-          className="newsletter-terms mt-3 inline-block text-sm underline"
-        >
-          Terms & privacy
-        </Link>
+        <div className="mt-3 flex flex-wrap gap-3 text-sm">
+          <a
+            className="underline"
+            href={policyUrl(
+              "sms-and-email-communications-policy",
+              "email-communications-and-preferences",
+            )}
+          >
+            Email communications policy
+          </a>
+          <a className="underline" href={policyUrl("privacy-policy")}>
+            Privacy Policy
+          </a>
+        </div>
         <button
           type="submit"
           disabled={busy || !checked}
