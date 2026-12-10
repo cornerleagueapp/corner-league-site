@@ -72,7 +72,8 @@ export async function getMyRacerIdentity(): Promise<MyRacerIdentity> {
 export async function createMyRacerIdentity(body: {
   name: string;
   nickname: string;
-  origin: string;
+  origin?: string;
+  originPlaceId?: string;
   bio: string;
   skillLevel: string;
   height?: number | null;
