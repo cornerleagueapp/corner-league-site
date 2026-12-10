@@ -1,3 +1,4 @@
+import { LocationAutocomplete } from "@/components/LocationAutocomplete";
 import AthleteDetailsFields from "@/components/community/AthleteDetailsFields";
 import SportAthleteProfiles from "./sport-athlete-profiles";
 import { useSearch } from "wouter";
@@ -34,6 +35,7 @@ function JetSkiRacerProfilePage() {
   const [name, setName] = useState("");
   const [nickname, setNickname] = useState("");
   const [origin, setOrigin] = useState("");
+  const [originPlaceId, setOriginPlaceId] = useState("");
   const [bio, setBio] = useState("");
   const [skillLevel, setSkillLevel] = useState("amateur");
   const [search, setSearch] = useState("");
@@ -58,6 +60,10 @@ function JetSkiRacerProfilePage() {
   };
   const create = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (origin.trim() && !originPlaceId) {
+      setError("Choose a hometown from the results, or leave it blank.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -65,7 +71,7 @@ function JetSkiRacerProfilePage() {
         ...details,
         name: name.trim(),
         nickname,
-        origin,
+        originPlaceId: originPlaceId || undefined,
         bio,
         skillLevel,
       });
@@ -206,15 +212,20 @@ function JetSkiRacerProfilePage() {
                 onChange={(e) => setNickname(e.target.value)}
               />
             </label>
-            <label className="block">
-              Hometown (optional)
-              <input
-                maxLength={100}
-                className={input}
-                value={origin}
-                onChange={(e) => setOrigin(e.target.value)}
-              />
-            </label>
+            <LocationAutocomplete
+              label="Hometown (optional)"
+              kind="locality"
+              placeholder="Search city, state, or country"
+              value={origin}
+              onTextChange={(value) => {
+                setOrigin(value);
+                setOriginPlaceId("");
+              }}
+              onSelect={(location) => {
+                setOrigin(location.location);
+                setOriginPlaceId(location.placeId);
+              }}
+            />
             <label className="block">
               Skill level
               <select

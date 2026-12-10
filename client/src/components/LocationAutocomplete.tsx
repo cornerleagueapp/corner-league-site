@@ -39,12 +39,14 @@ type DropdownPosition = {
 
 export function LocationAutocomplete({
   label = "Location",
+  kind,
   value,
   placeholder = "Search a city, venue, lake, or address...",
   onTextChange,
   onSelect,
 }: {
   label?: string;
+  kind?: "locality";
   value: string;
   placeholder?: string;
   onTextChange: (value: string) => void;
@@ -115,7 +117,7 @@ export function LocationAutocomplete({
   }, [isOpen, query]);
 
   useEffect(() => {
-    if (cleanQuery.length < 2) {
+    if (cleanQuery.length < 2 || selectedPlaceId) {
       setResults([]);
       setError(null);
       return;
@@ -130,7 +132,7 @@ export function LocationAutocomplete({
 
         const res = await apiRequest<any>(
           "GET",
-          `/geocoding/search?query=${encodeURIComponent(cleanQuery)}`,
+          `/geocoding/search?query=${encodeURIComponent(cleanQuery)}${kind ? "&kind=locality" : ""}`,
         );
 
         if (cancelled) return;
@@ -163,7 +165,7 @@ export function LocationAutocomplete({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [cleanQuery]);
+  }, [cleanQuery, kind, selectedPlaceId]);
 
   useEffect(() => {
     function onClickOutside(e: MouseEvent) {
